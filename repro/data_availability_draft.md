@@ -1,13 +1,18 @@
-# Data and Code Availability — 草稿（可直接改写进稿件）
+# Data and Code Availability — draft (ready to adapt into the manuscript)
 
-> 用法：把下面 §1 的英文段落替换 `paper/manuscript_peerj.tex` 中现有的
-> 「Data and Code Availability」小节（当前 L1315–1330 含大段 `[AUTHOR TODO]` 块）。
-> **所有 `AUTHOR_TODO_…` 占位都必须由作者填写；此处未编造任何 DOI / URL / 版本 / 许可。**
-> 已核实的真实 DOI 只有 Dryad `10.5061/dryad.2ngf1vj4r`（原稿已引用，来自任务背景）。
+> Usage: replace the "Data and Code Availability" subsection in
+> `paper/manuscript_peerj.tex` (currently L1315–1330, containing a large `[AUTHOR TODO]` block)
+> with the English paragraph in §1 below.
+> **All remaining `AUTHOR_TODO_…` placeholders must be filled by the authors; no DOI / URL /
+> version is invented here.** The only verified external DOI is Dryad
+> `10.5061/dryad.2ngf1vj4r` (cited in the original manuscript, from the task background).
+> The licence choices are already decided by the authors (see §2, item 2) and are written into the
+> paragraph below: code = MIT, data = CC0-1.0, upstream AERPAW measurements = their original Dryad
+> licence.
 
 ---
 
-## §1. 英文段落（ready to adapt）
+## §1. English paragraph (ready to adapt)
 
 ```latex
 \subsection*{Data and Code Availability}
@@ -16,7 +21,9 @@ validation are publicly available from Dryad
 (doi:10.5061/dryad.2ngf1vj4r)~\citep{gurses2026dryad}. The full 17\,GB raw
 package exceeds the supplementary-file limits; the processed per-flight CSVs
 (``f10.csv''--``f13.csv'') can be obtained from that deposit and are read by the
-validation scripts through a \texttt{--csv-dir} argument.
+validation scripts through a \texttt{--csv-dir} argument. The upstream AERPAW
+measurements remain governed by the original licence of the Dryad deposit and
+are not redistributed here.
 
 All code required to reproduce the results, together with the machine-readable
 inputs and aggregated results behind every figure and table, is archived in a
@@ -42,49 +49,64 @@ A machine-readable subset of the aggregated results is supplied as
 Supplementary Data~S1 (CSV/JSON only), well within the 50\,MB total /
 30\,MB per-file supplementary-file limits; its per-file provenance is listed in
 \texttt{repro/SUPPLEMENT\_MANIFEST.md} and the numeric-to-script mapping in
-\texttt{repro/provenance.md}. Code and data licences:
-AUTHOR_TODO_CODE_LICENSE / AUTHOR_TODO_DATA_LICENSE.
+\texttt{repro/provenance.md}. The code is released under the MIT licence; the
+machine-readable CSV/JSON data in Supplementary Data~S1, including the
+self-collected UWB-derived mobility statistics, are released under CC0-1.0; the
+upstream AERPAW measurements remain under the original licence of their Dryad
+deposit.
 ```
 
 ---
 
-## §2. 中文改写说明 / 需作者裁决项
+## §2. Author notes / items needing a decision
 
-1. **路由选择**：当前稿件 L1328 的原 TODO 写「Choose EITHER the repository/Zenodo
-   route OR the Supplementary route, not both」。本草稿默认走**仓库 + Zenodo DOI**
-   （PeerJ CS 要求投稿时即可获得代码与原始数据），并额外提供一个
-   **Supplementary Data S1**（聚合 CSV/JSON）。若编辑部要求二选一，请删掉 Data S1
-   那一句并只保留仓库/Zenodo 路径；或反过来。AUTHOR TODO：确认并据反馈删改。
-2. **占位符清单**（全部不得编造）：
-   - `AUTHOR_TODO_REPOSITORY_URL` — 公开仓库 URL。
-   - `AUTHOR_TODO_ZENODO_DOI` — **先注册 Zenodo 存档再回填，禁止凭空写 DOI**。
-   - `AUTHOR_TODO_VERSION_STRING` — 由 `pip freeze` / `conda list` 得到的精确版本串。
-   - `AUTHOR_TODO_CODE_LICENSE` / `AUTHOR_TODO_DATA_LICENSE` — 见 `repro/LICENSE`。
-   - `Data S1` 编号与仓库内路径（若采用补充文件路线）。
-3. **必须一并处理的其它 `[AUTHOR TODO]`**（同在 `manuscript_peerj.tex`）：
-   funder-role statement (L1312)、Competing Interests (L1333)、
-   Author Contributions / CRediT (L1337)、Ethics statement (L1343)。
-4. **口径一致性**：段落里 13.3/227 ms、17×、0.06%、21.7%、136,987/−0.02 dB/5.4 dB
-   的来源见 `repro/provenance.md`；两次独立计时运行的裁决（provenance §A）完成前，
-   不要在 Data Availability 里对计时做新的断言。
-5. **Dryad DOI 保留**：`10.5061/dryad.2ngf1vj4r` 是真实 DOI（原稿已引用），可保留；
-   但原稿 L1325 已说明「The Dryad DOI alone does NOT satisfy this requirement」，
-   所以必须另有 Zenodo DOI / 仓库 / Data S1。
-6. **UWB 运动统计（建议补一句，避免审稿人误以为缺数据）**：派生速度统计
-   `measured_tracks.json` 已随仓库 / Data S1 提供，主仿真只读该文件；外部
-   `E:\data` 原始 UWB 数据**仅**在重跑 `extract_measured_tracks.py` 抽取脚本时才需要。
-7. **收敛图底层数据 / multi-start 口径（避免与补充数据包对比生疑）**：
-   `convergence.png` 原始那次运行的逐点字节未落盘，但单轨迹曲线已可由
-   `convergence_multistart_traces.csv` 的 `seed=0` 行 / `per_seed_traces["0"]` 逐位恢复，
-   该 multi-start 产物是**另一次重跑（后续多起点收敛复核）**、非原始投稿图表字节，
-   且披露 600 次求解中 148 次（24.7%）失败。若 Data Availability 提及收敛数据，
-   请用「subsequent multi-start verification」口径，勿写成原始单轨迹逐点日志；
-   详见 `repro/provenance.md` §D / `SUPPLEMENT_MANIFEST.md` §2。
-   AUTHOR TODO：`measured_tracks.json` 的 `summary.source` 是裸路径，需补 DOI / 许可 /
-   引用声明；原始 UWB 数据的再分发许可待确认。
-7. **逐条 AERPAW CSV 的再分发**：`f10..f13.csv` 约 20 MB，技术上可入 Data S1
-   （仍 ≤50 MB / ≤30 MB），但**再分发许可待作者确认**，不得擅自复制 / 公开；本包只放
-   聚合结果。若作者决定纳入，请在段落中明确子集范围与许可。
-8. **版本串来源**：`AUTHOR_TODO_VERSION_STRING` 必须在**生成投稿图表的原始可运行环境**
-   （装有 cvxpy）里 `pip freeze` / `conda list` 得到；**严禁使用本机 / 排版机 / 后续重跑
-   环境的版本**（本机无 cvxpy，照搬会导致复现失败）。
+1. **Route choice:** the original TODO at manuscript L1328 says "Choose EITHER the repository/Zenodo
+   route OR the Supplementary route, not both". This draft defaults to the **repository + Zenodo DOI**
+   route (PeerJ CS requires code and raw data to be available at submission) and additionally provides
+   a **Supplementary Data S1** (aggregated CSV/JSON). If the editorial office requires one route only,
+   delete the Data S1 sentence and keep just the repository/Zenodo path, or vice versa.
+   `AUTHOR TODO`: confirm and edit according to feedback.
+2. **Remaining placeholder list (none may be fabricated):**
+   - `AUTHOR_TODO_REPOSITORY_URL` — public repository URL.
+   - `AUTHOR_TODO_ZENODO_DOI` — register the Zenodo deposit first, then fill this in; **never invent
+     a DOI**.
+   - `AUTHOR_TODO_VERSION_STRING` — the exact version string from `pip freeze` / `conda list`; a full
+     frozen environment record is already available in `repro/requirements-frozen.txt`.
+   - `Data S1` numbering and in-repository paths (if the supplementary route is used).
+   - **Licences are already decided by the authors and are no longer placeholders:** code = **MIT**,
+     data in `repro/supplement/` (all CSV/JSON, including the self-collected UWB-derived
+     `measured_tracks.json`) = **CC0-1.0**, upstream AERPAW measured data = its **original Dryad
+     licence**. `repro/LICENSE` and `repro/CITATION.cff` are synchronised by the lead.
+3. **Other `[AUTHOR TODO]` items to handle at the same time** (all in `manuscript_peerj.tex`):
+   funder-role statement (L1312), Competing Interests (L1333),
+   Author Contributions / CRediT (L1337), Ethics statement (L1343).
+4. **Consistency of reported values:** the sources of 13.3/227 ms, 17×, 0.06%, 21.7% and
+   136,987/−0.02 dB/5.4 dB are in `repro/provenance.md`; until the ruling on the two independent
+   timing runs (provenance §A) is made, do not make new timing assertions in the Data Availability
+   statement.
+5. **Keep the Dryad DOI:** `10.5061/dryad.2ngf1vj4r` is a real DOI (cited in the original manuscript)
+   and may be kept; however manuscript L1325 already states "The Dryad DOI alone does NOT satisfy this
+   requirement", so a Zenodo DOI / repository / Data S1 is required in addition.
+6. **UWB mobility statistics (recommended sentence, so reviewers do not assume data are missing):**
+   the derived speed statistics `measured_tracks.json` ship with the repository / Data S1 under
+   **CC0-1.0**, and the main simulation reads only that file; the external `E:\data` raw UWB data are
+   needed **only** to re-run the `extract_measured_tracks.py` extraction script. The shipped derived
+   JSON is CC0-1.0; its `summary.source` is still a bare path, so a source DOI / citation is still to
+   be added, and redistribution of the raw `E:\data` source remains to be confirmed (`AUTHOR TODO`).
+7. **Convergence-curve underlying data / multi-start wording (to avoid suspicion when compared with
+   the supplement package):** the original run's per-point bytes for `convergence.png` were never
+   written to disk, but the single-trajectory curve can be recovered bit-for-bit from the `seed=0` rows
+   of `convergence_multistart_traces.csv` / `per_seed_traces["0"]`. This multi-start product is
+   **another re-run ("subsequent multi-start convergence verification")**, not the original submission
+   figure bytes, and discloses 148 failures in 600 solver calls (24.7%). If Data Availability mentions
+   convergence data, use the "subsequent multi-start verification" wording and do not describe it as
+   the original single-trajectory per-point log; see `repro/provenance.md` §D /
+   `SUPPLEMENT_MANIFEST.md` §2.
+8. **Redistribution of the per-flight AERPAW CSVs:** `f10..f13.csv` are ~20 MB each and could
+   technically be included in Data S1 (still ≤50 MB total / ≤30 MB per file), but they remain under
+   the original Dryad licence of the upstream data; they have not been copied or published here. If
+   the authors decide to include them, state the subset scope and licence explicitly in the paragraph.
+9. **Version-string source:** `AUTHOR_TODO_VERSION_STRING` must come from `pip freeze` / `conda list`
+   in the **original runnable environment that generated the submission figures** (with cvxpy
+   installed); **do not use versions from this typesetting machine or a later re-run environment**
+   (this machine has no cvxpy; copying those versions would break reproduction).

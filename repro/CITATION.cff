@@ -1,54 +1,76 @@
 # ---------------------------------------------------------------------------
-# CITATION.cff — TEMPLATE ONLY. Every AUTHOR TODO below MUST be filled by the
-# authors before deposit. Nothing here asserts a real identity, DOI, year,
-# licence or version. See repro/README.md §10.
+# CITATION.cff - reproduction package metadata.
+# Title, abstract, keywords, authors and affiliations match the manuscript.
+# ORCID values are supplied for all six authors. version / date-released / DOI
+# remain AUTHOR TODOs to be filled at deposit time; no DOI or version is invented.
+# Code licence: MIT. Machine-readable supplement (Data S1): CC0-1.0.
 # ---------------------------------------------------------------------------
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata from this file."
 
-# --- AUTHOR TODO: title / abstract / keywords -------------------------------
-title: "AUTHOR_TODO: repository title (match the manuscript)"
-abstract: "AUTHOR_TODO: one-paragraph description of the reproduction package"
+title: "Real-time joint communication–compute scheduling for split foundation-model inference in UAV edge networks"
+abstract: "Simulation code, datasets and provenance for a real-time joint communication–compute scheduler serving split foundation-model (FM) inference from UAV-borne edge platforms. The scheduler is an accelerated SCA–BCD solver with DPP-compliant pre-built linearization, closed-form bandwidth and inference-control updates, and CLARABEL cone programs for power and UAV position, evaluated under the 3GPP TR 38.901 aerial channel model with measured ground-vehicle UWB motion statistics. This archive contains the authoritative scripts, the aggregated CSV/JSON results behind every figure and table, and a numerical-value-to-script provenance map."
 keywords:
-  - "AUTHOR_TODO: e.g. UAV communications"
-  - "AUTHOR_TODO: e.g. foundation model inference"
-  - "AUTHOR_TODO: e.g. 3GPP TR 38.901"
+  - "Air-to-ground channel"
+  - "block-coordinate descent"
+  - "communication-compute co-optimization"
+  - "real-time scheduling"
+  - "split foundation-model inference"
+  - "successive convex approximation"
+  - "uncrewed aerial vehicle"
 
-# --- AUTHOR TODO: authors (one block per author; ORCID is REQUIRED TODO) -----
-# The manuscript lists four authors — provide all four, with ORCIDs.
+# --- authors: six-author list, in submission order -------------------------
 authors:
-  - family-names: "AUTHOR_TODO_FAMILY_NAME_1"
-    given-names: "AUTHOR_TODO_GIVEN_NAME_1"
-    orcid: "AUTHOR_TODO_ORCID_1"          # format: https://orcid.org/XXXX-XXXX-XXXX-XXXX
-    affiliation: "AUTHOR_TODO_INSTITUTION_1"
-  - family-names: "AUTHOR_TODO_FAMILY_NAME_2"
-    given-names: "AUTHOR_TODO_GIVEN_NAME_2"
-    orcid: "AUTHOR_TODO_ORCID_2"
-    affiliation: "AUTHOR_TODO_INSTITUTION_2"
-  - family-names: "AUTHOR_TODO_FAMILY_NAME_3"
-    given-names: "AUTHOR_TODO_GIVEN_NAME_3"
-    orcid: "AUTHOR_TODO_ORCID_3"
-    affiliation: "AUTHOR_TODO_INSTITUTION_3"
-  - family-names: "AUTHOR_TODO_FAMILY_NAME_4"
-    given-names: "AUTHOR_TODO_GIVEN_NAME_4"
-    orcid: "AUTHOR_TODO_ORCID_4"
-    affiliation: "AUTHOR_TODO_INSTITUTION_4"
+  - family-names: "Chen"
+    given-names: "Chuxiang"
+    orcid: "0009-0007-5604-9275"
+    affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
+  - family-names: "Wang"
+    given-names: "Zixin"
+    orcid: "0009-0006-7807-3666"
+    affiliation: "College of Electronic and Communication Engineering, Tianjin Normal University, Tianjin, China"
+  - family-names: "Han"
+    given-names: "Liang"
+    orcid: "0000-0002-8281-9794"
+    affiliation: "College of Electronic and Communication Engineering, Tianjin Normal University, Tianjin, China"
+  - family-names: "Pei"
+    given-names: "Fenggui"
+    orcid: "0009-0000-8357-4090"
+    affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
+  - family-names: "Wang"
+    given-names: "Qinmin"
+    orcid: "0009-0006-0447-0482"
+    affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
+  - family-names: "Sun"
+    given-names: "Yuming"
+    orcid: "0009-0003-7222-2390"
+    affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
 
-# --- AUTHOR TODO: version / release date / licence / DOI / URL --------------
+# --- deposit metadata: fill TODOs at deposit time, do not invent ------------
 version: "AUTHOR_TODO_VERSION"            # e.g. the archived release tag
 date-released: "AUTHOR_TODO_YYYY-MM-DD"
-license: "AUTHOR_TODO_SPDX_LICENSE_ID"   # must match the chosen LICENSE file
+license: "MIT"                            # code licence; supplement data is CC0-1.0
 doi: "AUTHOR_TODO_ZENODO_DOI"            # deposit first, then insert; do NOT invent
-url: "AUTHOR_TODO_REPOSITORY_URL"
-repository-code: "AUTHOR_TODO_REPOSITORY_URL"
+url: "https://github.com/wqinmin975/RealTimeJointCommunication"
+repository-code: "https://github.com/wqinmin975/RealTimeJointCommunication"
 
-# --- AUTHOR TODO: link to the published article (if available) --------------
+# --- link to the published article (DOI available after acceptance) ---------
 preferred-citation:
   type: article
-  title: "AUTHOR_TODO: manuscript title"
+  title: "Real-time joint communication–compute scheduling for split foundation-model inference in UAV edge networks"
   authors:
-    - family-names: "AUTHOR_TODO_FAMILY_NAME_1"
-      given-names: "AUTHOR_TODO_GIVEN_NAME_1"
+    - family-names: "Chen"
+      given-names: "Chuxiang"
+    - family-names: "Wang"
+      given-names: "Zixin"
+    - family-names: "Han"
+      given-names: "Liang"
+    - family-names: "Pei"
+      given-names: "Fenggui"
+    - family-names: "Wang"
+      given-names: "Qinmin"
+    - family-names: "Sun"
+      given-names: "Yuming"
   journal: "PeerJ Computer Science"
   year: "AUTHOR_TODO_YEAR"
   doi: "AUTHOR_TODO_ARTICLE_DOI"

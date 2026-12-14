@@ -1,247 +1,119 @@
-# 复现包说明（Reproduction Package）
+# Reproduction package — *Real-time joint communication–compute scheduling for split foundation-model inference in UAV edge networks*
 
-本目录是 *Efficient Foundation Model Service over Airborne Networks* 投 **PeerJ
-Computer Science** 的**权威复现包**。PeerJ CS 要求投稿时即可获得复现全部结果所需的代码与
-原始数据；补充文件限制为**总计 ≤ 50 MB、单文件 ≤ 30 MB、且必须是机器可读格式（CSV/JSON）**，
-PDF / PPT / 图片 / 字体 / `.tex` / `.pyc` 一律不计为原始数据。
+This directory is the **authoritative reproduction package** for the manuscript submitted to
+**PeerJ Computer Science**. PeerJ CS requires that all code and raw data needed to reproduce the
+results be available at submission. Supplementary files are limited to **≤ 50 MB total, ≤ 30 MB per
+file, and must be machine-readable (CSV/JSON)**; PDF, PPT, images, fonts, `.tex`, `.pyc` and similar
+assets do not count as raw data.
 
-> **本文件是唯一的权威入口。** 仓库根目录的 `README.md` 是历史原型文档（把 v1–v5 玩具版本描述成
-> 论文主方法），**已过时，不代表本稿的 pipeline**；详见下文 §5。
-
----
-
-## 0. 一句话口径（务必先读）
-
-- **`sim_analysis_3gpp.py` 是生成当前稿件全部图表与表格的权威脚本**（3GPP TR 38.901 信道 +
-  实测 UWB 运动轮廓）。
-- **`sim_analysis.py` 与 `hrl_airborne_fm_v1.py` … `v5.py`（以及 `opt_gap.py` / `opt_gap.csv`）
-  全部是 HISTORICAL 玩具原型**，只在理想化自由空间信道 `G0/(d²+ε)` 上跑过；**不是论文的
-  pipeline，不得作为论文结果引用**。
-- **`validate_aerpaw.py --demo` 是 SYNTHETIC 自洽演示**，其数值（例如 n=2000、RMSE 5.51 dB）
-  **绝不可与真实实测校验**（Dryad `10.5061/dryad.2ngf1vj4r`，136,987 个实测路径损耗样本，
-  bias −0.02 dB，RMSE 5.4 dB）混淆。脚本已做输出文件名隔离与 JSON 内嵌标记，见 §3、§6。
-- 本机（2026-11-12）3 个**基础** Python 均**未安装 cvxpy / clarabel**（→ 原始投稿图表那次
-  运行在本机不能直接复跑）；但 exp-worker 另建隔离 venv `.venv_exp` 成功安装 cvxpy 并真实
-  生成了 multi-start 复核产物（**另一次重跑、非原始环境**）。精确版本 pin 须由作者在
-  **原始可运行环境** `pip freeze` 后回填，严禁用本机 / 重跑环境版本，见 §7 / §2.4。
+> **This file is the single authoritative entry point.** The top-level [`README.md`](../README.md)
+> is a short orientation page; an earlier version of it was a historical prototype document that
+> described the v1–v5 toy scripts as the main method. That description is obsolete and does not
+> represent the manuscript pipeline (see [Code Information](#4-code-information)).
 
 ---
 
-## 1. 权威脚本清单（脚本 → 运行命令 → 产出图表/表格）
+## 1. Title
 
-所有命令均在仓库根目录 `airborne_fm_sim/` 下执行。带 `paper/figs/` 的路径是稿件引用的图。
+- **Project / archive:** Simulation code, machine-readable datasets and provenance for the manuscript
+  *"Real-time joint communication–compute scheduling for split foundation-model inference in UAV
+  edge networks"*.
+- **Authors (resubmission list):** Chen Chuxiang, Wang Zixin, Han Liang, Pei Fenggui,
+  Wang Qinmin (corresponding), Sun Yuming.
+- **Journal:** PeerJ Computer Science.
+- Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff). Repository URL, Zenodo
+  release DOI and article DOI are `AUTHOR TODO` and must be supplied before deposit — they are not
+  invented here.
 
-| # | 脚本 | 角色 | 精确运行命令 | 产出（图 / 表 / 数据） |
-|---|------|------|--------------|------------------------|
-| A1 | `sim_analysis_3gpp.py` | **权威主生成器**：3GPP TR 38.901 UMa/ULA-Los 信道 + 实测 UWB 速度轮廓上的 SCA–BCD / MPC 消融 | `python sim_analysis_3gpp.py` | `paper/figs/convergence.png`(fig:conv)、`paper/figs/ablation.png`(fig:ablation)、`paper/figs/mpc_evolution.png`(fig:v2)、`v3_evolution.png`(fig:v3)、`v4_evolution.png`(fig:v4)、`v5_warmstart.png`(fig:v5)；`ablation.csv`(tab:abl / tab:lat / tab:v4ev)；tab:params 的参数常量见 §2 |
-| A1b | `sim_analysis_3gpp.py`（多起点扩展） | 5-seed multi-start 收敛统计（由 exp-worker 追加，替换原本单轨迹表述） | `python sim_analysis_3gpp.py --multistart --seeds 0 1 2 3 4 --rounds 40` | `paper/data/convergence_multistart_traces.csv`、`paper/data/convergence_multistart_summary.json`（以及文档 `…_summary.md`） |
-| A2 | `channel_3gpp.py` | 3GPP TR 38.901 路径损耗 / LOS 概率 / 信道增益**库模块**（`path_loss_db`、`los_probability`、`calibrate` 等）；无独立 CLI，被 A1/A3/A4/A5 及图脚本 import | 无独立命令；通过下游脚本调用，或 `python -c "import channel_3gpp as c; print(c.calibrate())"` | 无独立文件；其标定结果落在 `channel_calib.json` |
-| A3 | `opt_gap_3gpp.py` | 论文自有 3GPP 信道上的两层最优性间隙分解（替代 `opt_gap.py`） | `python opt_gap_3gpp.py` | `opt_gap_3gpp.csv`、`opt_gap_3gpp.json`；`paper/figs/opt_gap.png`(fig:gap)、`opt_gap_bar.png`(tab:gap) |
-| A4 | `validate_aerpaw.py` | **真实实测** AERPAW 大尺度路径损耗校验 | `python validate_aerpaw.py --csv-dir <AERPAW解包目录>` （显式写真实产物：`python validate_aerpaw.py --csv-dir <dir> --out-json aerpaw_validation.json --out-png aerpaw_validation.png`） | `aerpaw_validation.json`、`aerpaw_validation.png`；支撑摘要 / fig:aerpaw 的 136,987 / −0.02 dB / 5.4 dB |
-| A4d | `validate_aerpaw.py`（demo） | **SYNTHETIC 合成自洽演示，非实测** | `python validate_aerpaw.py --demo` | `aerpaw_validation_demo.json`、`aerpaw_validation_demo.png`（**不写** `aerpaw_validation.*`） |
-| A5 | `aerpaw_validation_detail.py` | 按飞行 / 距离分箱 / 单斜率拟合的实测细分 | `python aerpaw_validation_detail.py --csv-dir <AERPAW解包目录>` | `aerpaw_validation_detail.json`、`aerpaw_validation_detail.png` |
+## 2. Description
 
-### 1.1 产出稿件其余图表的辅助脚本（同样权威，但需外部原始数据）
+### Read this first — authoritative scope
 
-| 脚本 | 运行命令 | 产出 | 外部输入 |
-|------|----------|------|----------|
-| `make_channel_fig.py` | `python make_channel_fig.py` | `channel_calib.json` + `paper/figs/channel_calib.png`(fig:chcalib) | 无（内部计算）；但 import `sim_analysis_3gpp` → 需 CVXPY |
-| `make_fading_fig.py` | `python make_fading_fig.py` | `fading_calib.json` + `paper/figs/fading.png`(fig:fading) | 无；需 CVXPY |
-| `make_aerpaw_paper_fig.py` | `python make_aerpaw_paper_fig.py --csv-dir <AERPAW解包目录>` | `paper/figs/aerpaw_measured.png`(fig:aerpaw) | AERPAW `f10.csv..f13.csv`（17 GB Dryad 包） |
-| `channel_38901_fading.py` | 库模块（被 A1 import） | 无 | — |
-| `calibrate_official_fading.py` | `python calibrate_official_fading.py` | `calib_official.json` + `calib_official.png` | 外部 `D:/matlab_work/cdl_data.json`（MATLAB 5G Toolbox CDL 导出），**未随包提供 / UNVERIFIED** |
-| `extract_measured_tracks.py` | `python extract_measured_tracks.py` | `measured_tracks.json` | 外部 `E:\data` UWB `.pkl`，**未随包提供 / UNVERIFIED**；其产物 `measured_tracks.json` 已随 `supplement/` 提供 |
+- **`sim_analysis_3gpp.py` is the single authoritative generator** of every figure and table in the
+  current manuscript (3GPP TR 38.901 channel + measured ground-vehicle UWB mobility profile).
+- **`sim_analysis.py` and `hrl_airborne_fm_v1.py` … `v5.py` (and `opt_gap.py` / `opt_gap.csv`) are
+  HISTORICAL toy prototypes.** They were run only on an idealized free-space channel `G0/(d²+ε)`;
+  they are **not** the manuscript pipeline and must not be cited as manuscript results.
+- **`validate_aerpaw.py --demo` is a SYNTHETIC self-consistency demonstration.** Its numbers (e.g.
+  n = 2000, RMSE 5.51 dB) must never be confused with the real measured validation (Dryad
+  doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r), **136,987 measured
+  path-loss samples, bias −0.02 dB, RMSE 5.4 dB**). Demo outputs are isolated by output-file naming
+  and an embedded JSON marker (see [Dataset Information](#3-dataset-information)).
+- **Environment provenance:** exact software versions are pinned in
+  [`requirements-frozen.txt`](requirements-frozen.txt) (see [Requirements](#6-requirements)). The
+  multi-start verification products were generated in a **separate re-run** on 2026-11-12, not in the
+  original figure-generation run; this distinction is preserved throughout.
 
-> 说明：A2 与 `channel_38901_fading.py` 是库模块而非独立生成器；`calibrate_official_fading.py`
-> 与 `extract_measured_tracks.py` 的**派生结果**（`calib_official.json` / `measured_tracks.json`）
-> 已作为机器可读输入随补充包提供，重算稿件数字不需要那些外部原始源。
+The manuscript studies real-time joint communication–compute scheduling for split foundation-model
+(FM) inference over UAV-borne edge networks. The reported solver is an accelerated SCA–BCD scheduler
+with model predictive control, DPP-compliant pre-built linearizations, closed-form bandwidth and
+split/quantization/early-exit updates, and CLARABEL cone programs for power and UAV position.
 
----
+The remainder of this document maps every reported number to its source script and function, records
+four mandatory caveats, lists the machine-readable data set, and consolidates all remaining author
+action items.
 
-## 2. 稿件关键数值 → 来源（并附四项强制 caveat）
+## 3. Dataset Information
 
-> **行号说明**：下表 `:NNN` 沿用 repro-audit 的 2026-10-07 快照口径。exp-worker 于
-> 2026-11-12 重构 `sim_analysis_3gpp.py`（959 → 1423 行），行号整体后移；**请以函数名
-> 为准定位**，新旧行号对照见 `repro/provenance.md` 的「行号基准 / 漂移说明」。
-> `opt_gap_3gpp.py` 未改动，其行号仍精确有效。
+### External measured data (AERPAW)
 
-| 稿件数值 | 出现位置 | 权威来源（脚本 + 函数/行 + 数据文件） |
-|----------|----------|--------------------------------------|
-| **13.3 ms**（v5 平均决策时延，p95 14.4 ms，<50 ms 100%） | 摘要 L50；tab:abl L834；tab:lat L986；L598、L137 | `ablation.csv` 行 `v5` ← `sim_analysis_3gpp.py:main()` → `run_variant()`(:878) → CSV(:892) |
-| **227 ms**（v4 平均，p95 311 ms，<50 ms 0%） | 摘要 L43；L97；tab:abl L835；tab:lat L986 | `ablation.csv` 行 `v4` ← 同上 |
-| **17× / 17-fold**（227 / 13.3 ≈ 17.1） | 摘要 L51；L851；L996；L1250 | `ablation.csv` 列 `rel_lat_x`（v4=17.1） ← `sim_analysis_3gpp.py:884` |
-| **50 ms**（硬实时预算 / 达标线） | 摘要 L43、L50；tab:abl 说明 | **设计约束，非测量值**；代码字面量 `50.0` 见 `sim_analysis_3gpp.py:620`（`frac50`）与 `:916`（`ax.axhline(50)`） |
-| **0.06%**（凸化间隙，v4 vs 30-round ref 均值；max 0.22%） | 摘要 L53；L358；L1037；tab:gap L1066；L1109 | `opt_gap_3gpp.json: surrogate_gap_v4_pct.mean = 0.0620603…` ← `opt_gap_3gpp.py:96,99`（`gap_pct(J["v4"],J["ref"])` / `stat`） |
-| **21.7%**（v5 加速代价均值；以及 v5 vs ref 总间隙均值） | L143、L872、L1038；tab:gap L1067；L1106、L1114 | `opt_gap_3gpp.json: acceleration_cost_pct.mean = 21.6637…`（= `surrogate_gap_v5_pct.mean = 21.7322…`） ← `opt_gap_3gpp.py:95,97,99`；tab:gap 注 L1071 说明是 40 步逐漂移均值 |
-| **136,987 样本 / bias −0.02 dB / RMSE 5.4 dB（精确 5.39 dB）** | 摘要 L40–41；L300；fig:aerpaw 标题 L747 / L753；L766、L727 | `aerpaw_validation.json`（`n_samples`、`bias_expected_db=-0.0238956`、`rmse_expected_db=5.391573`）与 `aerpaw_validation_detail.json:ALL`（n=136987, bias −0.0239, rmse 5.3916） ← `validate_aerpaw.py:validate()`(:99) / `aerpaw_validation_detail.py:main()` |
-| 仿真参数表（tab:params，L647–676） | 正文 L678–703 | `sim_analysis_3gpp.py:44–101` 的常量（`AREA/ALT_RANGE/N_UAV=3/N_USER=5/F_CARRIER=ch3g.F_HZ=3.5GHz/B_TOTAL=10MHz/P_MIN=0.01/P_MAX=1.0/V_MAX=10/H_MPC=3/DT=0.1/W_LAT=1.0/W_EN=0.3/W_ACC_BASE=2.0/MU_REG=0.5/DEMAND_LO=30/DEMAND_HI=62/seeds 2024,991`）+ `channel_3gpp.py:47–53`（`F_HZ=3.5e9`、`G_TX_DBI=4`、`G_RX_DBI=2`、`B_REF_HZ=10e6`）+ `channel_38901_fading.py:65–72`（σ_SF=4 dB、corr=37 m、K=7 dB、12 clusters） |
+- The real AERPAW data set is **Dryad doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r)**,
+  *"Air-to-Ground Channel Sounding and Path Loss Measurements at 3.4 GHz."* The processed per-flight
+  CSVs `f10.csv` … `f13.csv` are packaged in a **17 GB `data.tar.gz`**; single-file endpoints require
+  a session cookie, and the package exceeds the 50 MB / 30 MB supplementary limits, so it is **not
+  shipped** with the supplement. Download and unpacking steps are in
+  [`../aerpaw_data/README.md`](../aerpaw_data/README.md).
+- The supplement ships only **aggregated results** (`aerpaw_validation*.json`, `channel_calib.json`,
+  `fading_calib.json`, `calib_official.json`, `opt_gap_3gpp.*`, `ablation.csv`, `measured_tracks.json`)
+  plus the multi-start convergence traces.
+- **UWB mobility obstacle downgraded:** `sim_analysis_3gpp.py::load_measured_speed_profile()`
+  reads only the in-repo `measured_tracks.json` (≈ 203 KB, shipped) and has a constant-speed fallback;
+  the main simulation does **not** read `E:\data`. The external `E:/data/eee_{01,02,03}` is needed
+  only to re-run `extract_measured_tracks.py` (the offline extraction). Wording: *derived speed
+  statistics ship with the repository; `E:\data` is needed only to re-run the extraction script*.
+  The shipped derived `measured_tracks.json` is **CC0-1.0**; its `summary.source` is still a bare path
+  `E:\data\eee_{01,02,03}` with **no DOI / citation declaration** — `AUTHOR TODO`.
+- **UWB track-count check (`AUTHOR TODO`, not silently reconciled):** an audit note claimed the
+  shipped JSON had "4 tracks / 1195 rows" versus 6 tracks in the manuscript. Verified: the in-repo
+  `measured_tracks.json` has **12,134 lines / 203,363 B**, `summary.n_tracks = 6`,
+  `n_rounds_total = 1992`, `ranging_error.*.err_median_m = 0.055`, and `tracks` has 6 keys
+  (`eee_01/02/03` × `tag200/201`). This matches `../paper/manuscript_access.tex:863–864` and
+  `../paper/manuscript_peerj.tex:786–787` ("6 tracks, 1992 ranging rounds, 0.055 m median"). No
+  4-tracks / 1195-rows artifact exists anywhere in the project; **there is no 4-vs-6 inconsistency**.
+  Still `AUTHOR TODO`: add a source DOI / citation to `summary.source`; if the lead removes these
+  counts from the manuscript scope text, state the reason (the measured data are 6 tracks).
+- **Per-flight AERPAW CSV redistribution (`AUTHOR TODO`):** `f10..f13.csv` are ≈ 20 MB each and
+  could technically be included (still ≤ 50 MB total / ≤ 30 MB per file), but their redistribution is
+  governed by the **original Dryad licence of the upstream AERPAW data** and is not asserted here —
+  nothing has been copied or published. The authors must decide whether to deposit a documented
+  machine-readable subset (Data S1).
 
-### 2.1 ⚠ CAVEAT 1 — 两次独立计时运行，不得静默统一（需作者裁决）
+### Supplementary Data S1 (machine-readable, shipped)
 
-- `opt_gap_3gpp.json` 的计时 **`mean_lat_ms`: v4 = 225.7240400009323 / v5 = 14.610509999329224 ms**
-  来自 **另一个 `run_variant` 计时过程**：`opt_gap_3gpp.py:87`（`lat_ms[name]=m["mean_lat"]`，L89）。
-- `ablation.csv` 的 **227 / 13.3 ms** 来自 **另一个 `run_variant` 计时过程**：
-  `sim_analysis_3gpp.py:878`。
-- 这**是两次彼此独立的运行**，不是同一测量的两个修订版。稿件引用的 227/13.3/17× 取自
-  `ablation.csv`；`opt_gap_3gpp.json` 里的 225.724/14.6105 **没有被稿件当作计时引用**，且两者
-  算出的加速比也不同（227/13.3 ≈ **17.1×** vs 225.724/14.6105 ≈ **15.45×**）。
-- **要求：不得把这两组数字合并 / 互换 / 取平均。** 请作者明确决定稿件采用哪一组口径，并在
-  Data Availability 或方法中说明 wall-clock 计时随机器/运行波动；目标函数 `J` 由固定种子决定、
-  两次运行一致（v4≈0.610、v5≈0.732、ref≈0.610），而时延是 wall-clock、本就不可跨运行比较。
+`repro/supplement/` contains only CSV/JSON inputs and aggregated results. The authoritative
+per-file list, sizes, source scripts and supported figures/tables are in
+[`SUPPLEMENT_MANIFEST.md`](SUPPLEMENT_MANIFEST.md); the numeric-value-to-script map is in
+[`provenance.md`](provenance.md). The shipped files are:
 
-### 2.2 ⚠ CAVEAT 2 — `ablation.csv` 溯源为「高置信度但未证实」
+| File | Role | Supports |
+|------|------|----------|
+| `measured_tracks.json` | input | measured UWB mobility → all ablation/convergence results |
+| `ablation.csv` | aggregated result | latency table, ablation figure; 13.3 / 227 ms, 17.1×, 50 ms attainment |
+| `opt_gap_3gpp.csv` | per-step figure data | optimality-gap figure curves |
+| `opt_gap_3gpp.json` | aggregated result | 0.06% / 21.7% gaps, mean J, mean_lat_ms |
+| `aerpaw_validation.json` | measured aggregate | 136,987 samples, bias −0.02 dB, RMSE 5.4 dB |
+| `aerpaw_validation_detail.json` | measured detail | per-flight / per-distance bins, single-slope fit |
+| `channel_calib.json` | figure source | 3.5 GHz path-loss / achievable-rate table |
+| `fading_calib.json` | figure source | shadowing / fast-fading calibration |
+| `calib_official.json` | calibration | small-scale Rician K vs. 5G Toolbox |
+| `convergence_multistart_traces.csv` | convergence traces | subsequent multi-start convergence verification |
+| `convergence_multistart_summary.json` | aggregated result | multi-start statistics + solver-failure definitions + environment metadata |
 
-`ablation.csv` 的 mtime 为 **2026-10-07 08:44:45**，比 `paper/figs/ablation.png`（08:43:08）
-晚约 1.5 分钟，尽管写 CSV 的代码（`sim_analysis_3gpp.py:892`）在画图代码（`:938`）之前执行；
-且 `sim_analysis.py`（历史原型）与 `sim_analysis_3gpp.py` 写出的 CSV 头**逐字节相同**。因此只能标注：
-**「按内容高置信度为 3GPP 版本；生成过程 / 时间 UNVERIFIED」**，**不得断言已被确证**。
-（对照：`paper/figs/convergence.png` 溯源是可靠的——08:42–08:43 批次中的演化图 mtime
-08:43:09–08:43:14 为 `sim_analysis_3gpp.py:main()` 独有。）
+**Excluded** (not in `supplement/`): PDF, fonts (`.pfb/.tfm/.map/.fd`), PNG/JPG, `.tex/.cls/.sty`,
+`.pyc`, `.zip`, `.md`, the 17 GB raw AERPAW CSV, historical `opt_gap.csv`, and `.py` source (archived
+via repository + Zenodo DOI, not duplicated here).
 
-### 2.3 ⚠ CAVEAT 3 — demo 数值不可冒充实测
-
-见 §0 与 §6。真实实测数字只有 `aerpaw_validation.json` / `aerpaw_validation_detail.json` 两套；
-`--demo` 产物以 `_demo` 后缀隔离且 JSON 内 `data_mode="synthetic-demo"`。
-
-### 2.4 ⚠ CAVEAT 4 — multi-start 产物是「另一次重跑」，不是原始图表字节
-
-`paper/data/convergence_multistart_*.{csv,json}` 由 exp-worker 于 **2026-11-12** 在独立虚拟环境
-`.venv_exp` 中**真实生成并落盘、严格校验**（该环境精确版本记录在该 JSON 的
-`environment` / `software` 块，**不是** 2026-10-07 生成投稿图表的那次运行，也不得当作
-原始投稿环境的版本依据）。**这些产物是已验证的真实文件（非 UNVERIFIED / 待生成），
-但仍属另一次重跑。**
-`convergence.png` 原始那次运行的逐点字节从未落盘（UNVERIFIED）；**但单轨迹曲线的
-机器可读底层数据现已可恢复**：=`convergence_multistart_traces.csv` 的 `seed=0` 全部
-160 行 / `summary.json` 的 `per_seed_traces["0"]`，经未改动原文件独立复跑**逐位验证**
-（`max|ΔJ|=0.0`）。**仓库内不存在单独的 `convergence.csv` / `solver_status.csv` /
-`solver_events.csv`**，勿寻找、勿列为待生成。引用时表述为「后续多起点收敛复核」，
-不得声称是 `convergence.png` 的原始底层字节；该脚本 `--multistart` 明确不改写
-`paper/figs/`。详见 `provenance.md` §D（含函数名冻结清单）。
-
-**与稿件口径的三处冲突（AUTHOR TODO / 由 lead 裁决，见 §10）**：
-
-- 该 5-seed 复核披露 **600 次求解调用中 148 次（24.7%）失败**（每 seed 29–31/120），
-  **100% 集中在 UAV 位置可行性块**（CLARABEL SolverError / infeasible /
-  infeasible_inaccurate / user_limit），正是原代码 `except Exception: pass` 静默吞掉的；
-  **失败时 UAV 位置不更新**；另有 **22 次 optimal_inaccurate 被原代码按成功处理**。
-  逐种子计数见 `summary.json` 的 `per_seed[].solver_failures_total / solver_exceptions /
-  solver_nonoptimal / solver_calls`。因此**本复现包不作「干净收敛 / 单调收敛」断言**。
-- 稿件 `manuscript_peerj.tex` 的 **L623–626 / L1137–1138 / L1293–1294** 仍写
-  「the curve is monotone …」「multi-start statistics remain future work」，与已完成的
-  5-seed 复核相矛盾，须由 lead 更新（本包不改动稿件）。
-- 稿件 **0.06% / 21.7% 间隙**来自 `opt_gap_3gpp.py` 的 `REF_ROUNDS=30`、**每个 variant
-  单次运行、无重启**，属 **single-trajectory**，**不得描述为 multi-start 支持**；且其
-  `run_variant` 路径同样存在静默回退、solver status 未单独落盘 → UNVERIFIED。
-
----
-
-## 3. `--demo` 与真实实测的隔离（已实现并实测验证）
-
-- 真实运行默认写 `aerpaw_validation.json` / `.png`；**`--demo` 默认写
-  `aerpaw_validation_demo.json` / `.png`**。
-- `--demo` 若被显式要求写到真实产物名（`--out-json aerpaw_validation.json` 或
-  `--out-png aerpaw_validation.png`），**直接报错退出**，绝不覆盖。
-- 每个 JSON 输出都带 `data_mode`（`"measured"` / `"synthetic-demo"`）与
-  `is_real_measurement`（bool）；demo 另带 `notice` 明确「SYNTHETIC … NOT measured … do NOT cite」。
-- 所有 JSON 用 `allow_nan=False` 严格序列化，非有限浮点映射为 JSON `null`。
-- 本机实测：`python validate_aerpaw.py --demo` 只生成 `*_demo.*`，真实
-  `aerpaw_validation.json` 的 SHA-256 前后不变；两个 guard 测试均按预期 exit=1。
-
----
-
-## 4. 硬编码外部路径 → `--csv-dir`（已修复）
-
-`aerpaw_validation_detail.py` 与 `make_aerpaw_paper_fig.py` 原先硬编码
-`E:/AERPAW/ds32/data`，现改为 `--csv-dir` 参数，**旧值仅保留为 documented default**
-（`DEFAULT_CSV_DIR`），并附 AUTHOR TODO。`validate_aerpaw.py` 本就有 `--csv-dir`。
-`calibrate_official_fading.py`（`D:/matlab_work/cdl_data.json`）与
-`extract_measured_tracks.py`（`E:\data`）依赖外部原始源，**未改**，但其派生产物已随
-`supplement/` 提供（见 §1.1）；原始源标记 UNVERIFIED。
-
----
-
-## 5. HISTORICAL 原型（不是论文 pipeline，勿引用）
-
-| 文件 | 说明 |
-|------|------|
-| `sim_analysis.py` | 历史原型，理想化自由空间信道；**也写** `ablation.csv` 与 `paper/figs/{convergence,ablation}.png`，且 CSV 头与 3GPP 版逐字节相同 → 这正是 §2.2 溯源不确定性的来源 |
-| `hrl_airborne_fm_v1.py` … `v5.py` | v1–v5 玩具演进原型（v5 = warm-start 玩具版）；**不是**论文 Method |
-| `opt_gap.py` / `opt_gap.csv` | 历史原型间隙分析，跑在自由空间信道上；`opt_gap_3gpp.py` 文档明确「the two are not comparable」 |
-| 根目录 `mpc_evolution.png` / `v3_evolution.png` / `v4_evolution.png` / `v5_warmstart.png` / `calib_official.png` / `v3_evolution.png` 等 | 原型/重复输出；稿件只用 `paper/figs/` |
-| 根目录 `README.md` | 历史文档，把 v1–v5 描述成主方法，已过时 |
-
----
-
-## 6. 原始数据与 AERPAW（作者必须自行完成）
-
-- 真实 AERPAW 数据集：**Dryad `10.5061/dryad.2ngf1vj4r`**，
-  *Air-to-Ground Channel Sounding and Path Loss Measurements at 3.4 GHz*。
-  处理后 CSV `f10.csv..f13.csv` 封装在 **17 GB `data.tar.gz`** 内，单文件端点需会话 cookie，
-  **超出补充文件 50 MB / 30 MB 限制**，因此**不随补充包提供**；获取/解包步骤见
-  `aerpaw_data/README.md`。
-- 补充包只提供**聚合结果**（`aerpaw_validation*.json`、`channel_calib.json`、
-  `fading_calib.json`、`calib_official.json`、`opt_gap_3gpp.*`、`ablation.csv`、
-  `measured_tracks.json`）与多起点收敛 traces。
-- **UWB 障碍已降级**：`sim_analysis_3gpp.py:load_measured_speed_profile()`（`:194–231`）
-  **只读仓库内 `measured_tracks.json`**（203 KB，随包提供），`:196–199` 有常数速度兜底；
-  **主仿真不读 `E:\data`**。`E:/data/eee_{01,02,03}` 仅 `extract_measured_tracks.py:20`
-  在「离线抽取」阶段需要，用于重建该 JSON。口径：
-  *derived speed statistics ship with the repository; `E:\data` needed only to re-run the
-  extraction script*。**AUTHOR TODO**：`measured_tracks.json` 的 `summary.source` 是裸路径
-  `E:\data\eee_{01,02,03}`，**无 DOI / 许可声明**。
-- **UWB tracks 计数核对（AUTHOR TODO，不静默调和）**：审计意见提到「shipped JSON 为
-  4 tracks / 1195 行，与稿件 6 tracks 不符」。**实核：仓库内 `measured_tracks.json` 为
-  12,134 行 / 203,363 B，`summary.n_tracks=6`、`n_rounds_total=1992`、
-  `ranging_error.*.err_median_m=0.055`，`tracks` 含 6 个键**（eee_01/02/03 × tag200/201），
-  与 `manuscript_access.tex:863–864`、`manuscript_peerj.tex:786–787` 的「6 tracks,
-  1992 ranging rounds, 0.055 m median」**逐项一致**；全项目未找到 4 tracks / 1195 行的产物。
-  故**不存在 4-vs-6 不一致**；若审计所见为另一版本 / 局部视图，请作者复核。仍为
-  AUTHOR TODO：`summary.source` 裸路径无 DOI / 许可；若 lead 从新版 scope 段移除这些计数，
-  请同步说明依据（实测数据是 6 tracks）。
-- **AUTHOR TODO**：下载 17 GB 原始包、在 Zenodo/GitHub 存档、决定是否把逐条 CSV 做成
-  有文档的机器可读子集（Data S1）。逐条 `f1*.csv` 约 20 MB，技术上可入补充包（总计仍
-  ≤50 MB / 单文件 ≤30 MB），但**再分发许可待作者确认，不得擅自复制 / 公开**；本包未包含
-  任何逐条原始 CSV。
-
----
-
-## 7. 环境与依赖（AUTHOR TODO：精确版本待钉）
-
-- `requirements.txt` / `environment.yml` 只列出可从代码 import 验证的包：`numpy`、
-  `scipy`（现被顶层 import，仅用于记录版本）、`cvxpy`（含 CLARABEL）、`clarabel`（现被
-  顶层 import，随 cvxpy 附带）、`matplotlib`。`scipy` / `clarabel` 都是 cvxpy 的传递依赖，
-  `pip install numpy cvxpy matplotlib` 即足够，无需单列 pip 条目（见两文件注释）。
-- **精确版本号一律留作 AUTHOR TODO，不得编造。** 本机（typesetting / 复现策展用机）测到的
-  版本**不是**产出论文数据的那套环境；本机**基础解释器**的 cvxpy / CLARABEL / osqp /
-  scs / ecos 全部缺失，**但不能据此断言「依赖 CVXPY 的产物一律不可生成」**：exp-worker
-  另建隔离虚拟环境 `.venv_exp` 成功安装了 cvxpy（含 CLARABEL），**真实生成并严格校验**
-  了 multi-start 复核产物（见 §2.4 / `provenance.md` §D）——那是**另一次重跑，非原始
-  投稿环境**。**严禁把本机 / 重跑环境版本号写入任何交付物当作 pin**，那会导致复现失败。
-- **AUTHOR TODO（阻塞）**：请作者在**生成投稿图表的原始可运行环境**（必然装有 cvxpy）中
-  `pip freeze` / `conda list`，回填 Python、numpy、scipy、matplotlib、CVXPY、CLARABEL、OS
-  的精确版本，并确认 CLARABEL 是否随所钉 CVXPY 版本附带。
-- 建议最小安装（**版本待作者确认**）：`pip install "cvxpy>=1.5"` 并确认 CLARABEL 随附后
-  `pip freeze`。`cvxpy>=1.5` 仅是仓库历史 README 中的提示性下限 / 占位，非本包断言的 pin。
-- **代码存档路径**：`.py` 源码通过**仓库 + Zenodo DOI** 存档（见
-  `data_availability_draft.md`），**不在 `supplement/` 内重复**；`supplement/` 只放 CSV/JSON
-  输入与聚合结果。两者共同满足 PeerJ CS「投稿时即可获得全部代码与原始数据」。
-- **改完 ≠ 已复现（分层结论）**：repro-exec 的脚本改动只做了 `py_compile` / `--help`
-  语法校验与 `validate_aerpaw.py --demo`（不依赖 CVXPY）的运行时验证。
-  - **multi-start 复核产物**（`convergence_multistart_*`）已由 exp-worker 在 `.venv_exp`
-    真实落盘并严格校验 → **非 UNVERIFIED**，但属另一次重跑（§2.4）。
-  - **原始投稿图表那次运行**（2026-10-07）的产物与精确环境仍 **UNVERIFIED**，须由
-    作者在**原始可运行环境**跑通并 `pip freeze` 回填后才算复现；本包不把「改完」写成
-    「已复现原始结果」。
-
----
-
-## 8. `supplement/` 内容与体积自检
-
-`repro/supplement/` 只放 **CSV/JSON 机器可读输入与聚合结果**；清单、逐文件来源与排除项见
-`repro/SUPPLEMENT_MANIFEST.md`。**排除**：PDF、字体（`.pfb/.tfm/.map/.fd`）、PNG/JPG、
-`.tex/.cls/.sty`、`.pyc`、`.zip`、`.md`、17 GB 原始 AERPAW CSV。
-
-体积自检（作者增删文件后请重跑）：
+Size/type self-check (re-run after adding or removing files):
 
 ```bash
 python - <<'PY'
@@ -252,54 +124,320 @@ total = 0
 for p in files:
     s = p.stat().st_size
     total += s
-    assert s <= 30 * 1024 * 1024, f"单文件超限: {p.name} {s}"
+    assert s <= 30 * 1024 * 1024, f"file over limit: {p.name} {s}"
     print(f"{s:>10d} B  {p.name}")
-assert total <= 50 * 1024 * 1024, f"总大小超限: {total}"
+assert total <= 50 * 1024 * 1024, f"total over limit: {total}"
 print(f"TOTAL {total} B = {total/1024/1024:.3f} MiB  (<=50 MB OK)")
 allowed = {".csv", ".json"}
 for p in files:
-    assert p.suffix.lower() in allowed, f"禁止的文件类型: {p.name}"
-print("文件类型检查 OK (仅 .csv/.json)")
+    assert p.suffix.lower() in allowed, f"disallowed file type: {p.name}"
+print("File-type check OK (.csv/.json only)")
 PY
 ```
 
+### Synthetic / measured isolation (implemented and runtime-verified)
+
+- Real runs write `aerpaw_validation.json` / `.png`; **`--demo` writes `aerpaw_validation_demo.json`
+  / `.png`**.
+- If `--demo` is explicitly asked to write a real output name (`--out-json aerpaw_validation.json`
+  or `--out-png aerpaw_validation.png`), it exits with an error and never overwrites.
+- Every JSON output carries `data_mode` (`"measured"` / `"synthetic-demo"`) and `is_real_measurement`
+  (bool); demo outputs additionally carry a `notice` stating "SYNTHETIC … NOT measured … do NOT cite".
+- All JSON use `allow_nan=False` strict serialization; non-finite floats map to JSON `null`.
+- Runtime check on the curation machine: `python validate_aerpaw.py --demo` produced only `*_demo.*`;
+  the SHA-256 of the real `aerpaw_validation.json` was unchanged; both guard tests exited with code 1
+  as expected.
+
+### Hard-coded external paths → `--csv-dir` (fixed)
+
+`aerpaw_validation_detail.py` and `make_aerpaw_paper_fig.py` previously hard-coded `E:/AERPAW/ds32/data`;
+this is now a `--csv-dir` argument, with the old value kept only as a documented default
+(`DEFAULT_CSV_DIR`) plus an `AUTHOR TODO`. `validate_aerpaw.py` already had `--csv-dir`.
+`calibrate_official_fading.py` (`D:/matlab_work/cdl_data.json`) and `extract_measured_tracks.py`
+(`E:\data`) still depend on external raw sources — **not changed** — but their derived products are
+shipped in `supplement/` and the raw sources are marked UNVERIFIED.
+
+## 4. Code Information
+
+### Authoritative scripts (script → command → outputs)
+
+All commands run from the repository root `airborne_fm_sim/`. Paths under `paper/figs/` are the
+figures cited by the manuscript.
+
+| # | Script | Role | Exact command | Outputs |
+|---|--------|------|---------------|---------|
+| A1 | `../sim_analysis_3gpp.py` | **Authoritative main generator**: 3GPP TR 38.901 UMa/ULA-LoS channel + SCA–BCD / MPC ablation on measured UWB speed profile | `python sim_analysis_3gpp.py` | `paper/figs/convergence.png`, `ablation.png`, `mpc_evolution.png`, `v3_evolution.png`, `v4_evolution.png`, `v5_warmstart.png`; `ablation.csv`; parameter constants in §7 |
+| A1b | `../sim_analysis_3gpp.py` (multi-start) | 5-seed multi-start convergence statistics (added by exp-worker, replacing the single-trajectory statement) | `python sim_analysis_3gpp.py --multistart --seeds 0 1 2 3 4 --rounds 40` | `../paper/data/convergence_multistart_traces.csv`, `../paper/data/convergence_multistart_summary.json` (and `…_summary.md`) |
+| A2 | `../channel_3gpp.py` | 3GPP TR 38.901 path loss / LoS probability / channel gain **library module** (`path_loss_db`, `los_probability`, `calibrate`); no standalone CLI; imported by A1/A3/A4/A5 and figure scripts | e.g. `python -c "import channel_3gpp as c; print(c.calibrate())"` | no standalone file; calibration in `channel_calib.json` |
+| A3 | `../opt_gap_3gpp.py` | two-tier optimality-gap decomposition on the manuscript's 3GPP channel (replaces `opt_gap.py`) | `python opt_gap_3gpp.py` | `opt_gap_3gpp.csv`, `opt_gap_3gpp.json`, `paper/figs/opt_gap.png`, `opt_gap_bar.png` |
+| A4 | `../validate_aerpaw.py` | **real measured** AERPAW large-scale path-loss validation | `python validate_aerpaw.py --csv-dir <dir> --out-json aerpaw_validation.json --out-png aerpaw_validation.png` | `aerpaw_validation.json`, `.png`; supports 136,987 / −0.02 dB / 5.4 dB |
+| A4d | `../validate_aerpaw.py` (demo) | **SYNTHETIC self-check, not measured** | `python validate_aerpaw.py --demo` | `aerpaw_validation_demo.json`, `.png` (never writes `aerpaw_validation.*`) |
+| A5 | `../aerpaw_validation_detail.py` | measured breakdown by flight / distance bin / single-slope fit | `python aerpaw_validation_detail.py --csv-dir <dir>` | `aerpaw_validation_detail.json`, `.png` |
+
+Auxiliary figure scripts (also authoritative, some require external raw data):
+
+| Script | Command | Outputs | External input |
+|--------|---------|---------|----------------|
+| `../make_channel_fig.py` | `python make_channel_fig.py` | `channel_calib.json`, `paper/figs/channel_calib.png` | none (internal); imports `sim_analysis_3gpp` → needs CVXPY |
+| `../make_fading_fig.py` | `python make_fading_fig.py` | `fading_calib.json`, `paper/figs/fading.png` | none; needs CVXPY |
+| `../make_aerpaw_paper_fig.py` | `python make_aerpaw_paper_fig.py --csv-dir <dir>` | `paper/figs/aerpaw_measured.png` | AERPAW `f10.csv..f13.csv` (17 GB Dryad package) |
+| `../channel_38901_fading.py` | library module (imported by A1) | none | — |
+| `../calibrate_official_fading.py` | `python calibrate_official_fading.py` | `calib_official.json`, `.png` | external `D:/matlab_work/cdl_data.json` (MATLAB 5G Toolbox CDL export), **not shipped / UNVERIFIED** |
+| `../extract_measured_tracks.py` | `python extract_measured_tracks.py` | `measured_tracks.json` | external `E:\data` UWB `.pkl`, **not shipped / UNVERIFIED**; its product `measured_tracks.json` ships in `supplement/` |
+
+A2 and `channel_38901_fading.py` are library modules, not standalone generators. The **derived
+products** of `calibrate_official_fading.py` and `extract_measured_tracks.py` (`calib_official.json`
+/ `measured_tracks.json`) ship as machine-readable inputs, so recomputing manuscript numbers does not
+require those external raw sources.
+
+### Archival
+
+`.py` source is archived via the **repository + a Zenodo DOI** (see
+[`data_availability_draft.md`](data_availability_draft.md)); it is **not** duplicated in
+`supplement/`, which holds only CSV/JSON inputs and aggregated results. Together these satisfy the
+PeerJ CS requirement that all code and raw data be available at submission.
+
+### HISTORICAL prototypes (not the manuscript pipeline — do not cite)
+
+| File | Note |
+|------|------|
+| `../sim_analysis.py` | historical prototype on idealized free-space channel; it also writes `ablation.csv` and `paper/figs/{convergence,ablation}.png`, with CSV headers byte-identical to the 3GPP version — the source of the provenance uncertainty in §7, Caveat 2 |
+| `../hrl_airborne_fm_v1.py` … `v5.py` | v1–v5 toy evolution prototypes (v5 = warm-start toy version); **not** the manuscript method |
+| `../opt_gap.py` / `opt_gap.csv` | historical gap analysis on the free-space channel; `opt_gap_3gpp.py` documents that "the two are not comparable" |
+| root `mpc_evolution.png`, `v3_evolution.png`, `v4_evolution.png`, `v5_warmstart.png`, `calib_official.png` | prototype / duplicate outputs; the manuscript uses only `paper/figs/` |
+| top-level `README.md` | orientation page; an earlier revision described v1–v5 as the main method and is obsolete |
+
+## 5. Usage Instructions
+
+Run all commands from the repository root `airborne_fm_sim/`:
+
+```bash
+# Authoritative main generator (all manuscript figures/tables)
+python sim_analysis_3gpp.py
+
+# Subsequent multi-start convergence verification (5 seeds x 40 rounds)
+python sim_analysis_3gpp.py --multistart --seeds 0 1 2 3 4 --rounds 40
+
+# Optimality-gap decomposition
+python opt_gap_3gpp.py
+
+# Real measured AERPAW validation (requires Dryad CSVs)
+python validate_aerpaw.py --csv-dir <AERPAW_csv_directory> \
+    --out-json aerpaw_validation.json --out-png aerpaw_validation.png
+
+# SYNTHETIC self-check demo (NOT measured data)
+python validate_aerpaw.py --demo
+
+# Measured AERPAW detail breakdown
+python aerpaw_validation_detail.py --csv-dir <AERPAW_csv_directory>
+```
+
+Then follow [Dataset Information](#3-dataset-information) for the supplement self-check snippet and
+for how to load the machine-readable inputs. To load Data S1 in Python, use the standard libraries:
+
+```python
+import csv, json
+summary = json.load(open("repro/supplement/convergence_multistart_summary.json"))
+with open("repro/supplement/ablation.csv", newline="") as f:
+    rows = list(csv.DictReader(f))
+```
+
+## 6. Requirements
+
+### Pinned software environment
+
+The author-confirmed authoring environment (frozen in [`requirements-frozen.txt`](requirements-frozen.txt))
+is:
+
+| Package | Version |
+|---------|---------|
+| Python | 3.13.14 |
+| CVXPY | 1.9.2 |
+| CLARABEL | 0.11.1 |
+| NumPy | 2.5.2 |
+| SciPy | 1.18.0 |
+| Matplotlib | 3.11.1 |
+
+[`requirements.txt`](requirements.txt) and [`environment.yml`](environment.yml) list only packages
+verifiable from the authoritative scripts' imports (`numpy`, `scipy`, `cvxpy`, `clarabel`,
+`matplotlib`); `scipy` and `clarabel` are imported at the top of `sim_analysis_3gpp.py` solely to
+record versions in the multi-start summary JSON and are CVXPY transitive dependencies, so
+`pip install numpy cvxpy matplotlib` suffices. [`requirements-frozen.txt`](requirements-frozen.txt)
+records the full frozen environment.
+
+Minimal install:
+
+```bash
+pip install numpy scipy matplotlib cvxpy   # CLARABEL ships with CVXPY
+```
+
+### Provenance and reproduction caveats
+
+- The exact versions above are the pinned authoring environment. The multi-start verification
+  products (`convergence_multistart_*`) were generated in a **separate re-run** on 2026-11-12 in the
+  isolated environment `.venv_exp` (that run's exact versions are recorded in those JSON files);
+  they are **not** the run that generated the original submission figures.
+- **"Edited" ≠ "reproduced" (layered conclusion).** The script curation changes were validated only
+  by `py_compile` / `--help` syntax checks and by the `validate_aerpaw.py --demo` runtime check (which
+  does not need CVXPY). The multi-start products are real, verified files (not UNVERIFIED / pending),
+  but come from another re-run. The original figure-generation run (2026-10-07) and its exact
+  environment remain UNVERIFIED until the authors run through in the original environment and
+  confirm; this package does not claim that "edited" means "original results reproduced".
+
+## 7. Methodology
+
+### Reported numbers → authoritative sources (four mandatory caveats)
+
+> **Line-number note:** `:NNN` references follow repro-audit's 2026-10-07 snapshot. exp-worker
+> restructured `sim_analysis_3gpp.py` on 2026-11-12 (959 → 1423 lines), shifting line numbers;
+> **locate by function name**. Old/new line-number cross-reference is in
+> [`provenance.md`](provenance.md) ("line-number basis / drift"). `opt_gap_3gpp.py` is unchanged, so
+> its line numbers remain exact.
+
+| Manuscript value | Location | Authoritative source (script + function/line + data file) |
+|------------------|----------|-----------------------------------------------------------|
+| **13.3 ms** (v5 mean decision latency, p95 14.4 ms, 100% < 50 ms) | abstract; latency/ablation tables | `ablation.csv` row `v5` ← `sim_analysis_3gpp.py::run_variant` |
+| **227 ms** (v4 mean, p95 311 ms, 0% < 50 ms) | abstract; ablation table | `ablation.csv` row `v4` ← same |
+| **17× / 17-fold** (227 / 13.3 ≈ 17.1) | abstract; tables | `ablation.csv` column `rel_lat_x` (v4 = 17.1) ← `sim_analysis_3gpp.py:884` |
+| **50 ms** (hard real-time budget / attainment line) | abstract; ablation note | **design constraint, not a measurement**; literal `50.0` in `sim_analysis_3gpp.py` (`frac50`, `ax.axhline(50)`) |
+| **0.06%** (convexification gap, v4 vs. 30-round reference mean; max 0.22%) | abstract; optimality-gap table | `opt_gap_3gpp.json: surrogate_gap_v4_pct.mean = 0.0620603…` ← `opt_gap_3gpp.py` (`gap_pct(J["v4"], J["ref"])`, `stat`) |
+| **21.7%** (v5 acceleration cost mean; v5 vs. ref total gap mean) | gap table | `opt_gap_3gpp.json: acceleration_cost_pct.mean = 21.6637…` (= `surrogate_gap_v5_pct.mean = 21.7322…`); table note: 40-step per-drift mean |
+| **136,987 samples / bias −0.02 dB / RMSE 5.4 dB (exact 5.39 dB)** | abstract; AERPAW figure | `aerpaw_validation.json` (`n_samples`, `bias_expected_db=-0.0238956`, `rmse_expected_db=5.391573`) and `aerpaw_validation_detail.json::ALL` ← `validate_aerpaw.py::validate()` / `aerpaw_validation_detail.py::main()` |
+| Simulation parameter table | manuscript body | `sim_analysis_3gpp.py` constants (`AREA/ALT_RANGE/N_UAV=3/N_USER=5/F_CARRIER=3.5GHz/B_TOTAL=10MHz/P_MIN=0.01/P_MAX=1.0/V_MAX=10/H_MPC=3/DT=0.1/W_LAT=1.0/W_EN=0.3/W_ACC_BASE=2.0/MU_REG=0.5/DEMAND_LO=30/DEMAND_HI=62/seeds 2024,991`) + `channel_3gpp.py` (`F_HZ=3.5e9`, `G_TX_DBI=4`, `G_RX_DBI=2`, `B_REF_HZ=10e6`) + `channel_38901_fading.py` (σ_SF = 4 dB, corr = 37 m, K = 7 dB, 12 clusters) |
+
+**Caveat 1 — two independent timing runs, do not silently unify (author ruling needed).**
+`opt_gap_3gpp.json` timing (`mean_lat_ms` v4 = 225.7240400009323 / v5 = 14.610509999329224 ms)
+comes from a different `run_variant` timing pass (`opt_gap_3gpp.py:87`); `ablation.csv`'s 227 / 13.3 ms
+comes from another pass (`sim_analysis_3gpp.py:878`). These are two independent runs, not two revisions
+of one measurement. The manuscript cites 227 / 13.3 / 17× from `ablation.csv`; the 225.724 / 14.6105
+values are not cited as timing, and the speed-ups differ (≈ 17.1× vs ≈ 15.45×). **Requirement:** do not
+merge, swap or average the two sets. The authors must decide which set the manuscript uses and state
+in Data Availability / Methods that wall-clock timing varies by machine and run; the objective `J`
+is fixed by seed and is consistent across runs (v4 ≈ 0.610, v5 ≈ 0.732, ref ≈ 0.610), whereas latency
+is wall-clock and not comparable across runs.
+
+**Caveat 2 — `ablation.csv` provenance is "high-confidence but unconfirmed."**
+`ablation.csv` mtime is 2026-10-07 08:44:45, about 1.5 min later than `paper/figs/ablation.png`
+(08:43:08) even though the CSV-writing code runs before the plotting code, and `sim_analysis.py`
+(historical) writes byte-identical CSV headers to the 3GPP version. Therefore the only defensible
+label is: **"high-confidence 3GPP version by content; generation process/time UNVERIFIED"** — do not
+assert it is confirmed. (By contrast `paper/figs/convergence.png` provenance is reliable: mtime
+08:43:09–08:43:14 in the 08:42–08:43 batch is unique to `sim_analysis_3gpp.py::main()`.)
+
+**Caveat 3 — demo numbers must not pass as measured.** See [Dataset Information](#3-dataset-information)
+and the description above. The only real measured numbers are the two `aerpaw_validation*.json` sets;
+`--demo` products are isolated with a `_demo` suffix and `data_mode="synthetic-demo"`.
+
+**Caveat 4 — multi-start products are "another re-run," not the original figure bytes.**
+`../paper/data/convergence_multistart_*.{csv,json}` were really generated and strictly validated by
+exp-worker on 2026-11-12 in `.venv_exp` (exact versions in those JSON `environment` / `software`
+blocks — **not** the 2026-10-07 figure run, and not a version basis for the original environment).
+These are verified real files (not UNVERIFIED / pending) but still another re-run. The original
+`convergence.png` per-point bytes were never written to disk (UNVERIFIED); however the
+single-trajectory curve's machine-readable underlying data is now recoverable: all 160 rows with
+`seed=0` in `convergence_multistart_traces.csv` / `per_seed_traces["0"]` in the summary, verified
+bit-for-bit by an independent re-run of the unmodified original file (`max|ΔJ| = 0.0`). There is **no**
+standalone `convergence.csv` / `solver_status.csv` / `solver_events.csv` — do not look for or list them.
+Refer to these as a "subsequent multi-start convergence verification," not as original `convergence.png`
+bytes; `--multistart` does not overwrite `paper/figs/`. See `provenance.md` §D.
+
+Three conflicts with the manuscript wording (`AUTHOR TODO` / for the lead to rule):
+
+- The 5-seed verification discloses **148 solver failures in 600 solver calls (24.7%)** (29–31 per
+  seed out of 120), **100% concentrated in the UAV-position feasibility block** (CLARABEL
+  SolverError / infeasible / infeasible_inaccurate / user_limit), previously swallowed by
+  `except Exception: pass`; **the UAV position is not updated on failure**; a further **22
+  `optimal_inaccurate` cases were treated as success** by the original code. Per-seed counts are in
+  the summary's `per_seed[].solver_failures_total / solver_exceptions / solver_nonoptimal /
+  solver_calls`. Therefore this package makes **no "clean / monotone convergence" claim**.
+- The manuscript (`../paper/manuscript_peerj.tex` L623–626 / L1137–1138 / L1293–1294) still says
+  "the curve is monotone …" / "multi-start statistics remain future work," contradicting the
+  completed 5-seed verification; the lead must update it (this package does not edit the manuscript).
+- The manuscript's 0.06% / 21.7% gaps come from `opt_gap_3gpp.py` with `REF_ROUNDS=30`, a **single
+  run per variant, no restarts** — i.e. **single-trajectory**, not multi-start support; its
+  `run_variant` path also has silent fallback and solver status not written separately → UNVERIFIED.
+
+### Solver behaviour on failure (code fact)
+
+When a Block-C (UAV-position) solver call raises, the code counts the failure and does **not** update
+the UAV position; it reuses `uavs_prev`. On Block-A (power) exceptions the previous `p` is retained;
+on the l/q/e update exceptions the values fall back to `(3.0, 9.0, 0.5)`. There is **no** logic that
+re-evaluates Blocks A/B at a projected position after a failure. `OPTIMAL_INACCURATE` is counted as a
+success; `user_limit` is counted as a failure; a "solver failure" means an exception or a non-optimal
+status.
+
+## 8. Citations
+
+If you use this software or data, cite the manuscript and the archived release. Machine-readable
+metadata is in [`CITATION.cff`](CITATION.cff); fill its `AUTHOR TODO` fields (ORCID, version, release
+date, licence, Zenodo DOI, repository URL, article year/DOI) before deposit.
+
+- Underlying article: Chen Chuxiang, Wang Zixin, Han Liang, Pei Fenggui, Wang Qinmin (corresponding),
+  Sun Yuming. *"Real-time joint communication–compute scheduling for split foundation-model inference
+  in UAV edge networks."* **PeerJ Computer Science** (year and DOI: `AUTHOR TODO`).
+- Measured data set: Gürses, A., & Sichitiu, M. L. (2026). *Air-to-ground channel sounding and path
+  loss measurements with a UAV at 3.4 GHz.* Dryad,
+  doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r).
+- Software dependencies (CVXPY, CLARABEL) and related work are cited in the manuscript bibliography
+  (`../paper/manuscript_peerj.tex`). Third-party code/data are referenced by persistent identifier
+  where applicable; repository/Zenodo and Dryad DOIs are supplied before submission.
+
+## 9. License & Contribution Guidelines
+
+- **Licence:** the **code** (`.py` source) is released under the **MIT licence**; the **data** — all
+  CSV/JSON in [`supplement/`](supplement/), including the self-collected UWB-derived
+  `measured_tracks.json` — are released under **CC0-1.0**. See [`LICENSE`](LICENSE).
+- **Contributions:** the reproduction package is curated by the authors. Machine-readable results in
+  [`supplement/`](supplement/) are curated snapshots — do not edit them directly; the multi-start pair
+  is a byte-identical copy of `../paper/data/`. Corrections should be reported through the repository
+  issue tracker. Author contributions, competing interests, ethics and funding statements are declared
+  in the manuscript (`../paper/manuscript_peerj.tex`) and remain author action items.
+- **Data reuse:** the upstream AERPAW measured data set remains governed by its **original licence at
+  the Dryad deposit** (doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r)); raw
+  per-flight CSVs are not redistributed here. The UWB-derived `measured_tracks.json` is CC0-1.0 but its
+  `summary.source` still needs a source citation (`AUTHOR TODO`).
+
+### Author action items (all explicit placeholders in this package)
+
+- `requirements.txt` / `environment.yml`: exact-version pins (the authoritative pins are recorded in
+  `requirements-frozen.txt` and in §6).
+- `CITATION.cff`: `authors[].family-names/given-names/orcid`, `version`, `date-released`, `title`,
+  `doi`, `url`, `copyright-holder`, `year`, and the `license` field (code MIT / data CC0-1.0). The
+  licence choice itself is already decided; `CITATION.cff` and `LICENSE` are synchronised by the lead.
+- `LICENSE`: copyright holder and year (the licence choices — code MIT, data CC0-1.0 — are decided).
+- `data_availability_draft.md`: Zenodo DOI, repository URL, Data S1 numbering and in-repo paths.
+- Manuscript `../paper/manuscript_peerj.tex` `[AUTHOR TODO]` items: funder role, Competing Interests,
+  Author Contributions / CRediT, Ethics, Data and Code Availability.
+- Download the 17 GB Dryad package; decide and deposit a documented per-flight CSV subset (subject to
+  the upstream Dryad licence); confirm ORCID and affiliations.
+- Rule on Caveat 1 (two independent timing passes); confirm the `ablation.csv` provenance wording in
+  Caveat 2.
+- Add a source DOI / citation to `measured_tracks.json::summary.source` (the derived JSON is CC0-1.0;
+  redistribution of the raw UWB source is to be confirmed); re-check the 6-track count recorded in §3
+  (consistent with the manuscript); if these counts are removed from the manuscript, state why.
+- **Lead ruling on manuscript conflicts:** reconcile the "monotone / multi-start remain future work"
+  statements with the completed 5-seed verification and the 24.7% solver-failure disclosure; label
+  0.06% / 21.7% as single-trajectory, not multi-start support.
+- Fill in the commit hash / release tag (the current tree is not a git repository). `../paper/data/`
+  is frozen and the two `supplement/` copies are byte-identical — no refresh needed. **Only conditional
+  trigger:** if the lead asks to write the per-block breakdown of the 148 failures into JSON/md,
+  exp-worker re-runs (changing hashes/UTC) and notifies this package first, then the two copies are
+  refreshed per `SUPPLEMENT_MANIFEST.md` §2 and re-verified (not currently a to-do).
+
 ---
 
-## 9. 目录索引
+## Directory index
 
 ```
 repro/
-├── README.md                      # 本文件（权威入口）
-├── requirements.txt               # 依赖（版本 AUTHOR TODO）
-├── environment.yml                # conda 环境（版本 AUTHOR TODO）
-├── CITATION.cff                   # 引用模板（AUTHOR TODO）
-├── LICENSE                        # 许可证模板（AUTHOR TODO）
-├── provenance.md                  # 数值/图表 → 脚本+函数+输入+环境+commit 映射表
-├── data_availability_draft.md     # Data and Code Availability 段落草稿（DOI 待填）
-├── SUPPLEMENT_MANIFEST.md         # supplement/ 逐文件清单与排除项
-└── supplement/                    # 机器可读 CSV/JSON（≤50 MB / ≤30 MB）
+├── README.md                  # this file (authoritative entry point)
+├── requirements.txt           # import-verifiable dependencies
+├── requirements-frozen.txt    # full frozen environment (exact versions)
+├── environment.yml            # conda environment
+├── CITATION.cff               # citation metadata (AUTHOR TODO fields; licence MIT/CC0-1.0 decided)
+├── LICENSE                    # licence file (code MIT / data CC0-1.0; holder & year AUTHOR TODO)
+├── provenance.md              # number/figure -> script+function+input+environment+commit map
+├── data_availability_draft.md # Data and Code Availability paragraph draft (DOIs pending)
+├── SUPPLEMENT_MANIFEST.md     # per-file supplement list and exclusions
+└── supplement/                # machine-readable CSV/JSON (<=50 MB total / <=30 MB per file)
 ```
-
----
-
-## 10. AUTHOR TODO 总表（本复现包内所有显式占位）
-
-- `requirements.txt` / `environment.yml`：精确版本 pin。
-- `CITATION.cff`：`authors[].family-names/given-names/orcid`、`version`、`date-released`、
-  `title`、`doi`、`url`、`license`、`copyright-holder`、`year`。
-- `LICENSE`：版权持有人、年份、许可证选择（代码许可 vs 数据许可）。
-- `data_availability_draft.md`：Zenodo DOI、GitHub 仓库 URL、Data S1 编号与仓库内路径。
-- 正文 `manuscript_peerj.tex` 的各类 `[AUTHOR TODO]`（funder-role、Competing Interests、
-  Author Contributions、Ethics、Data and Code Availability）。
-- 下载 Dryad 17 GB 原始包；决定并存档逐条 CSV 子集（**再分发许可待确认**）；钉软件版本
-  （**在原始可运行环境 `pip freeze`，不得用本机版本**）；确认 ORCID / 机构。
-- 裁决 §2.1 的两次独立计时口径；确认 §2.2 的 `ablation.csv` 溯源表述。
-- `measured_tracks.json` 的 `summary.source` 补 DOI / 许可；复核 §6 记录的 6-tracks 计数
-  （与稿件一致）；若从稿件移除这些计数，说明依据。
-- **lead 裁决稿件冲突**：`manuscript_peerj.tex` L623–626 / L1137–1138 / L1293–1294 的
-  「monotone / multi-start remain future work」须与已完成的 5-seed 复核及 24.7% solver
-  失败披露对齐；0.06% / 21.7% 标注为 single-trajectory、不得写成 multi-start 支持。
-- 回填 commit hash / release tag（仓库当前不是 git 仓库）。`paper/data/` 已定稿、两份
-  `supplement/` 副本逐字节一致、无需刷新；**唯一条件触发**：若 lead 要求把「148 次失败
-  逐块细分」写进 JSON/md，exp-worker 重跑（改变哈希/UTC）并先通知，再按
-  `SUPPLEMENT_MANIFEST.md §2` 的两条 `cp` 刷新并复核（当前非待办）。

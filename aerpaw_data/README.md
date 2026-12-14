@@ -1,66 +1,80 @@
-# AERPAW 真实 UAV 空地测量数据集 — 获取与校验说明
+# AERPAW real UAV air-to-ground measurement data set — acquisition and validation guide
 
-本目录用于承接**真实测量的 UAV 空地（A2G）信道数据**，对论文的
-TR 38.901 ULA/ULA-Los 大尺度路径损耗模型做「终极实测校验」。
-小尺度 Rician K 已由官方 5G Toolbox `nrCDLChannel` 交叉验证
-（`calibrate_official_fading.py`）；本项目补齐**大尺度**的实测校验。
+This directory is where the **real measured UAV air-to-ground (A2G) channel data** is placed, to
+perform the "ultimate measured validation" of the manuscript's TR 38.901 ULA/ULA-LoS large-scale
+path-loss model. The small-scale Rician K factor has already been cross-validated against the official
+5G Toolbox `nrCDLChannel` (`calibrate_official_fading.py`); this project supplies the **large-scale**
+measured validation.
 
-## 选用数据集
+## Selected data set
 
 **AERPAW — Air-to-Ground Channel Sounding and Path Loss Measurements at 3.4 GHz**
-（Dryad DOI: `10.5061/dryad.2ngf1vj4r`）
+(Dryad DOI: `10.5061/dryad.2ngf1vj4r`)
 
-- 真实 SDR 信道探测 campaign：UAV 接收机 ~60 m AGL，固定地面发射机 3.4 GHz，
-  乡村环境（Lake Wheeler 试验场）。
-- 4 个飞行（2 条重复直线 + 2 条重复之字形），含原始 I/Q 与处理后 CSV。
-- 处理后 CSV 每行包含：
+- Real SDR channel-sounding campaign: UAV receiver at ~60 m AGL, fixed ground transmitter at
+  3.4 GHz, rural environment (Lake Wheeler test site).
+- 4 flights (2 repeated straight lines + 2 repeated zig-zags), including raw I/Q and processed CSV.
+- Each row of the processed CSV contains:
   `measurement_id, campaign_id, timestamp_utc, time_s, rx_latitude,
   rx_longitude, rx_altitude_agl_m, tx_latitude, tx_longitude,
   tx_altitude_agl_m, heading_deg, uav2ground_dist, path_loss_db`
 
-该数据集是 Nature npj Wireless 2026（Raouf et al., "Curated Wireless Datasets
-for Aerial Networks Research"）统一编目的公开 A2G 实测集之一，可直接引用。
+This data set is one of the publicly catalogued, curated A2G measurement sets in Nature npj Wireless
+2026 (Raouf et al., "Curated Wireless Datasets for Aerial Networks Research") and may be cited
+directly.
 
-## 获取步骤（一次性，需联网机器）
+## Acquisition steps (one-time, on a machine with internet access)
 
-> 注：沙箱环境无法直接拉取——CSV 仅封装在 17 GB 的 `data.tar.gz` 内，且
-> Dryad 的单个文件端点（`/downloads/file_stream/`）需要会话 cookie。
-> 因此这一步在本地/服务器完成，之后 `validate_aerpaw.py` 不变地读取解包后的 CSV。
+> Note: the sandbox cannot fetch the data directly — the CSVs are packaged only inside the 17 GB
+> `data.tar.gz`, and Dryad's single-file endpoint (`/downloads/file_stream/`) requires a session
+> cookie. Download/unpack is therefore done locally or on a server; `validate_aerpaw.py` then reads
+> the processed CSVs.
 
-1. 下载并解包：
-   ```bash
-   # 在 Dryad 数据集页（https://datadryad.org/dataset/doi:10.5061/dryad.2ngf1vj4r）
-   # 申请/下载 data.tar.gz（17 GB），解包后得到 f10.csv .. f13.csv
-   tar -xzf data.tar.gz
-   # 将 f10.csv .. f13.csv 复制到本目录（aerpaw_data/）
-   ```
-2. 运行校验（自动拼接所有 `f1*.csv`）：
-   ```bash
-   python validate_aerpaw.py --csv-dir aerpaw_data \
-       --out-json aerpaw_validation.json --out-png aerpaw_validation.png
-   ```
-3. 指标解读（见 `aerpaw_validation.json`）：
-   - `rmse_expected_db` / `bias_expected_db`：测量值 vs 模型 LOS 概率加权预测 PL。
-   - `rmse_los_db` / `rmse_nlos_db`：分别针对模型判为 LOS / NLOS 的子集。
-   - `frac_model_los`：模型判为 LOS 的比例，应与实测 LOS 占比趋势一致。
+```bash
+# 1. Download data.tar.gz from the Dryad deposit (doi:10.5061/dryad.2ngf1vj4r), then:
+tar -xzf data.tar.gz
+# 2. Copy f10.csv .. f13.csv into this directory (aerpaw_data/).
+```
 
-## 自洽演示（无需原始数据，验证管线本身）
+Run the validation (it automatically concatenates all `f1*.csv` files):
+
+```bash
+python validate_aerpaw.py --csv-dir aerpaw_data \
+    --out-json aerpaw_validation.json --out-png aerpaw_validation.png
+```
+
+Interpret the outputs in `aerpaw_validation.json`:
+
+- `rmse_expected_db` / `bias_expected_db`: measured vs. the model's LOS-probability-weighted
+  predicted path loss.
+- `rmse_los_db` / `rmse_nlos_db`: for the subsets the model classifies as LOS / NLOS, respectively.
+- `frac_model_los`: fraction classified as LOS by the model; should follow the trend of the measured
+  LOS fraction.
+
+## Self-consistency demo (no raw data needed; validates the pipeline itself)
 
 ```bash
 python validate_aerpaw.py --demo
 ```
 
-该模式用模型自身生成 AERPAW 风格的合成样本（60 m AGL、3.4 GHz、叠加阴影/
-测量噪声），跑通同一套指标管线。**仅用于自洽检查，不是真实实测校验。**
+This mode uses the model itself to generate AERPAW-style synthetic samples (60 m AGL, 3.4 GHz, with
+added shadowing / measurement noise) and runs the same metric pipeline. **It is a self-consistency
+check only, not a real measured validation.**
 
-> **文件名隔离（复现包修复）**：`--demo` 现在只写
-> `aerpaw_validation_demo.json` / `aerpaw_validation_demo.png`，**绝不覆盖**
-> `aerpaw_validation.*`；若被显式要求写真实产物名会直接报错退出。输出 JSON 内
-> `data_mode="synthetic-demo"`、`is_real_measurement=false` 并带 `notice`，
-> 以免合成数值被误当作 136,987 样本 / −0.02 dB / 5.4 dB 的实测结果。
+> **Filename isolation (reproduction-package fix):** `--demo` now writes only
+> `aerpaw_validation_demo.json` / `aerpaw_validation_demo.png` and **never overwrites**
+> `aerpaw_validation.*`; if explicitly asked to write a real output name it exits with an error. The
+> output JSON carries `data_mode="synthetic-demo"`, `is_real_measurement=false` and a `notice`, so
+> synthetic numbers cannot be mistaken for the measured 136,987-sample / −0.02 dB / 5.4 dB result.
 
-## 与代码其它部分的关系
+## Relationship to the rest of the code
 
-- `channel_38901_fading.py`：小尺度（已加 NLOS Rayleigh 深衰落分支）。
-- `calibrate_official_fading.py`：小尺度 vs 官方 5G Toolbox 交叉验证。
-- `validate_aerpaw.py`：大尺度 vs 真实 AERPAW 实测（本目录）。
+- `channel_38901_fading.py`: small-scale fading (NLOS Rayleigh deep-fade branch added).
+- `calibrate_official_fading.py`: small-scale cross-validation against the official 5G Toolbox.
+- `validate_aerpaw.py`: large-scale validation against real AERPAW measurements (this directory).
+
+## Data licence
+
+The upstream AERPAW measured data set is governed by its **original licence at the Dryad deposit**
+(doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r)). The raw per-flight CSVs
+are not redistributed in this repository.

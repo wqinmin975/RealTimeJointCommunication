@@ -1,38 +1,43 @@
-LICENSE — TEMPLATE ONLY (NOT YET A VALID LICENCE)
-=================================================
+The reproduction package distinguishes code from data.
 
-This file is a placeholder. No licence has been chosen by the reproduction-
-package curation; the choice is an explicit AUTHOR TODO. Do NOT deposit the
-package with this file as-is. See repro/README.md §10.
+===============================================================================
+CODE LICENCE (all .py scripts and source code in this repository): MIT
+===============================================================================
 
-AUTHOR TODO — decisions required before submission
--------------------------------------------------
-1. CODE LICENCE: choose one SPDX-identified licence for the scripts in this
-   repository (e.g. MIT / Apache-2.0 / GPL-3.0 — the choice is the authors').
-   Replace this entire file with the full, unmodified text of the chosen
-   licence, and set the matching SPDX id in:
-     - repro/CITATION.cff  -> `license:`
-     - repro/environment.yml / requirements.txt comments (optional)
+Copyright (c) 2026 The Authors (Chen Chuxiang, Wang Zixin, Han Liang,
+Pei Fenggui, Wang Qinmin, Sun Yuming)
 
-2. DATA LICENCE: the machine-readable supplement (repro/supplement/) may need
-   a SEPARATE licence (e.g. CC0-1.0 / CC-BY-4.0 — the choice is the authors'),
-   and the upstream AERPAW measured data keeps its own Dryad licence
-   (doi:10.5061/dryad.2ngf1vj4r). State this explicitly in the Data and Code
-   Availability paragraph (repro/data_availability_draft.md) and in the
-   supplement manifest. Do NOT assume the code licence covers the data.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-3. COPYRIGHT LINE: fill in both placeholders below once a licence is chosen.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-   Copyright (c) [AUTHOR_TODO_YEAR] [AUTHOR_TODO_COPYRIGHT_HOLDER]
-   (institution and/or the four authors — confirm with the funder/institution)
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-4. INSTITUTIONAL APPROVAL: confirm with the authors' institution
-   (Guangdong University of Science and Technology) whether any institutional
-   or funder policy constrains the licence choice.
+===============================================================================
+DATA LICENCE (machine-readable supplement, Data S1 / repro/supplement/): CC0-1.0
+===============================================================================
 
-AUTHOR TODO placeholders in this file
-------------------------------------
-[AUTHOR_TODO_YEAR]                 - copyright year
-[AUTHOR_TODO_COPYRIGHT_HOLDER]     - copyright holder (institution / authors)
-[AUTHOR_TODO_LICENSE]              - chosen SPDX licence id (code)
-[AUTHOR_TODO_DATA_LICENSE]         - chosen SPDX licence id (data, if different)
+The machine-readable CSV/JSON files distributed as Data S1 (including the
+author-collected ground-vehicle UWB motion statistics in measured_tracks.json)
+are released under the CC0 1.0 Universal public-domain dedication
+(https://creativecommons.org/publicdomain/zero/1.0/). To the extent possible
+under law, the authors waive all copyright and related rights in these data.
+
+UPSTREAM THIRD-PARTY DATA - SEPARATE TERMS:
+The AERPAW 3.4 GHz air-to-ground path-loss dataset is NOT redistributed under
+CC0. It remains subject to the terms of its original Dryad deposit,
+doi:10.5061/dryad.2ngf1vj4r. Users of that dataset must comply with the Dryad
+deposit's licence and citation requirements. Only derived aggregates produced
+by this study are included in Data S1.
