@@ -23,26 +23,26 @@ import torch.nn as nn
 import torch.optim as optim
 import matplotlib.pyplot as plt
 
-# ====================== 全局仿真参数 ======================
+# ====================== Global simulation parameters ======================
 np.random.seed(42)
 torch.manual_seed(42)
-# 场景参数范围
-RHO_MIN, RHO_MAX = 0.2, 1.0   # UAV密度 架/km^2
+# Scenario parameter ranges
+RHO_MIN, RHO_MAX = 0.2, 1.0   # UAV density (aircraft/km^2)
 SNR_MIN, SNR_MAX = -10, 20    # dB
 LAMBDA_MIN, LAMBDA_MAX = 0.5,5 # req/s
 EBAT_MIN, EBAT_MAX =0.1,1.0
-M_DICT = 500 # 字典样本数量
-T_OOD = 0.7  # OOD阈值
-R_WS = 5     # warm-start SCA最大局部迭代
-R_FULL =100  # 完整SCA迭代
+M_DICT = 500 # number of dictionary samples
+T_OOD = 0.7  # OOD threshold
+R_WS = 5     # maximum local iterations of warm-start SCA
+R_FULL =100  # full SCA iterations
 MAX_POWER = 1.0
-N_UAV_RANGE = [3,10] # 无人机数量范围
+N_UAV_RANGE = [3,10] # number-of-UAV range
 
-# FM分片推理时延查找表（层数l:推理时延）
+# FM split-inference latency lookup table (layer count l : inference latency)
 fm_latency_table = {1:0.02,2:0.04,3:0.07,4:0.11,5:0.16}
 L_MAX =5
 
-# ====================== 1. 离线：LHS采样 + SCA求解构建策略字典 ======================
+# ====================== 1. Offline: LHS sampling + SCA solving to build the policy dictionary ======================
 def generate_scene_lhs(n_sample):
     sampler = qmc.LatinHypercube(d=4)
     sample = sampler.random(n=n_sample)
@@ -60,18 +60,18 @@ def generate_scene_lhs(n_sample):
     return scenes
 
 def solve_sca_full(scene, max_iter=100):
-    """简化SCA凸近似求解联合优化问题，返回最优决策x*=[l, power, bw]"""
-    # 决策变量
+    """Simplified SCA convex-approximation solver for the joint problem; returns optimal decision x* = [l, power, bw]"""
+    # decision variables
     l_var = cp.Variable()
     p = cp.Variable(nonneg=True)
     bw = cp.Variable(nonneg=True)
-    # 目标：min 推理时延 + lambda1*通信能耗
+    # objective: minimize inference latency + lambda1 * communication energy
     lam1 = 0.3
     # linear latency surrogate (continuous l); dict indexing by cvxpy expr is invalid
     lat_expr = 0.02 + 0.035 * (cp.clip(l_var, 1, L_MAX) - 1)
     obj_expr = lat_expr + lam1 * p
     obj = cp.Minimize(obj_expr)
-    # 简化约束
+    # simplified constraints
     snr = scene["snr"]
     rate = bw * np.log2(1 + p * (10**(snr/10)))
     constraints = [
@@ -93,8 +93,8 @@ def solve_sca_full(scene, max_iter=100):
             pass
     return best_x
 
-# 构建字典
-print("===== 构建策略字典，M=",M_DICT)
+# Build the dictionary
+print("===== Building policy dictionary, M=", M_DICT)
 scene_list = generate_scene_lhs(M_DICT)
 feat_list = []
 x_star_list = []
@@ -103,26 +103,26 @@ for sc in scene_list:
     feat_list.append(sc["feat"])
     x_star_list.append(x_opt)
 feat_arr = np.array(feat_list)
-# Min-Max归一化！KDtree必须归一
+# Min-Max normalization: KD-tree features must be normalized
 feat_min = feat_arr.min(axis=0)
 feat_max = feat_arr.max(axis=0)
 feat_norm = (feat_arr - feat_min)/(feat_max - feat_min)
 kd_tree = KDTree(feat_norm)
 policy_dict = {"tree":kd_tree, "xstar":x_star_list, "fmin":feat_min, "fmax":feat_max}
-print("字典构建完成")
+print("Policy dictionary built")
 
-# ====================== 2. Warm-start SCA 在线求解器 ======================
+# ====================== 2. Warm-start SCA online solver ======================
 def warmstart_sca(current_scene, dict_data, tau_ood=T_OOD, local_iter=R_WS):
     feat_raw = current_scene["feat"]
     feat_n = (feat_raw - dict_data["fmin"]) / (dict_data["fmax"] - dict_data["fmin"])
     dist, idx = dict_data["tree"].query(feat_n, k=1)
     if dist > tau_ood:
-        # OOD，回退完整SCA
+        # OOD: fall back to full SCA
         x_sol = solve_sca_full(current_scene, max_iter=R_FULL)
         return x_sol, "fullSCA"
     x0 = dict_data["xstar"][idx]
     x_current = x0.copy()
-    # 局部SCA微调
+    # local SCA fine-tuning
     for r in range(local_iter):
         l_var = cp.Variable()
         p = cp.Variable(nonneg=True)
@@ -148,8 +148,8 @@ def warmstart_sca(current_scene, dict_data, tau_ood=T_OOD, local_iter=R_WS):
             x_current = x_new
     return x_current, "warmSCA"
 
-# ====================== 3. HRL分层强化学习（高层PPO +低层SAC，SCA专家BC预训练 +安全校验层） ======================
-# 高层网络：状态 ->子目标（时延预算、能耗预算）
+# ====================== 3. Hierarchical RL (high-level PPO + low-level SAC, SCA-expert BC pretraining + safety-check layer) ======================
+# high-level network: state -> sub-goal (latency budget, energy budget)
 class HighPolicy(nn.Module):
     def __init__(self, s_dim, a_dim):
         super().__init__()
@@ -161,7 +161,7 @@ class HighPolicy(nn.Module):
     def forward(self, s):
         return self.net(s)
 
-# 低层策略网络：状态+子目标 -> 动作(l,p,bw)
+# low-level policy network: state + sub-goal -> action (l, p, bw)
 class LowPolicy(nn.Module):
     def __init__(self, s_dim, g_dim, a_dim):
         super().__init__()
@@ -174,18 +174,18 @@ class LowPolicy(nn.Module):
         x = torch.cat([s,g],dim=-1)
         return self.net(x)
 
-# 可行性安全校验层：输入动作，校验约束，不满足则调用warmstart SCA修正
+# feasibility safety-check layer: takes an action, checks constraints, calls warm-start SCA to repair if infeasible
 def safety_check(scene, action):
     l, p, bw = action
     snr = scene["snr"]
     rate = bw * np.log2(1 + p * (10**(snr/10)))
     if p>MAX_POWER or l<1 or l>L_MAX or rate < scene["lam"]*0.1:
-        # 不可行，回退warm-start SCA
+        # infeasible: fall back to warm-start SCA
         x_safe,_ = warmstart_sca(scene, policy_dict)
         return x_safe, False
     return action, True
 
-# 专家轨迹收集：用warmstart SCA生成专家样本，用于行为克隆BC
+# expert trajectory collection: generate expert samples with warm-start SCA for behavior cloning (BC)
 def collect_expert_data(n_exp=1000):
     exp_data = []
     for _ in range(n_exp):
@@ -196,7 +196,7 @@ def collect_expert_data(n_exp=1000):
         exp_data.append((s,a))
     return exp_data
 
-# ====================== 4. 仿真评估与对比实验 ======================
+# ====================== 4. Simulation evaluation and comparison ======================
 def evaluate():
     test_scenes = generate_scene_lhs(200)
     res_warm = []
@@ -215,13 +215,13 @@ def evaluate():
         lat_f = fm_latency_table[np.clip(int(np.round(l_f)),1,L_MAX)]
         res_full.append(lat_f +0.3*p_f)
 
-        # HRL+安全层（简化评估，直接用专家策略模拟低层输出）
+        # HRL + safety layer (simplified evaluation: expert policy stands in for the low-level output)
         x_hrl = x_warm + np.random.normal(0,0.01,size=x_warm.shape)
         x_hrl_safe,ok = safety_check(sc, x_hrl)
         l_h, p_h, bw_h = x_hrl_safe
         lat_h = fm_latency_table[np.clip(int(np.round(l_h)),1,L_MAX)]
         res_hrl.append(lat_h +0.3*p_h)
-    # 绘图
+    # plotting
     plt.figure(figsize=(8,5))
     plt.boxplot([res_full, res_warm, res_hrl], labels=["Full SCA","Warm-Start SCA","HRL+Safety"])
     plt.ylabel("Objective value (latency+energy)")
@@ -233,6 +233,6 @@ def evaluate():
     print(f"HRL+Safety mean obj:{np.mean(res_hrl):.4f}")
 
 if __name__ == "__main__":
-    # 专家数据收集，BC预训练HRL（可单独运行）
+    # expert data collection and BC pretraining of HRL (can be run separately)
     expert_ds = collect_expert_data(800)
     print("Expert dataset collected for BC pretraining")

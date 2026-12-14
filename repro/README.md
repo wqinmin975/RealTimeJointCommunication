@@ -350,9 +350,10 @@ Three conflicts with the manuscript wording (`AUTHOR TODO` / for the lead to rul
   `optimal_inaccurate` cases were treated as success** by the original code. Per-seed counts are in
   the summary's `per_seed[].solver_failures_total / solver_exceptions / solver_nonoptimal /
   solver_calls`. Therefore this package makes **no "clean / monotone convergence" claim**.
-- The manuscript (`../paper/manuscript_peerj.tex` L623–626 / L1137–1138 / L1293–1294) still says
-  "the curve is monotone …" / "multi-start statistics remain future work," contradicting the
-  completed 5-seed verification; the lead must update it (this package does not edit the manuscript).
+- Resolved in the final manuscript: an earlier draft claimed a monotone convergence curve and stated
+  that multi-start statistics remained future work; both statements have been removed from
+  `../paper/manuscript_peerj.tex`, which now reports the completed five-seed verification together
+  with an honest disclosure of the solver-failure count.
 - The manuscript's 0.06% / 21.7% gaps come from `opt_gap_3gpp.py` with `REF_ROUNDS=30`, a **single
   run per variant, no restarts** — i.e. **single-trajectory**, not multi-start support; its
   `run_variant` path also has silent fallback and solver status not written separately → UNVERIFIED.
@@ -406,8 +407,9 @@ date, licence, Zenodo DOI, repository URL, article year/DOI) before deposit.
   licence choice itself is already decided; `CITATION.cff` and `LICENSE` are synchronised by the lead.
 - `LICENSE`: copyright holder and year (the licence choices — code MIT, data CC0-1.0 — are decided).
 - `data_availability_draft.md`: Zenodo DOI, repository URL, Data S1 numbering and in-repo paths.
-- Manuscript `../paper/manuscript_peerj.tex` `[AUTHOR TODO]` items: funder role, Competing Interests,
-  Author Contributions / CRediT, Ethics, Data and Code Availability.
+- Manuscript declaration sections (Funding Statement, Competing Interests, Author Contributions /
+  CRediT, Ethics, Data and Code Availability) are complete in the final
+  `../paper/manuscript_peerj.tex` — no remaining TODO.
 - Download the 17 GB Dryad package; decide and deposit a documented per-flight CSV subset (subject to
   the upstream Dryad licence); confirm ORCID and affiliations.
 - Rule on Caveat 1 (two independent timing passes); confirm the `ablation.csv` provenance wording in
@@ -415,9 +417,10 @@ date, licence, Zenodo DOI, repository URL, article year/DOI) before deposit.
 - Add a source DOI / citation to `measured_tracks.json::summary.source` (the derived JSON is CC0-1.0;
   redistribution of the raw UWB source is to be confirmed); re-check the 6-track count recorded in §3
   (consistent with the manuscript); if these counts are removed from the manuscript, state why.
-- **Lead ruling on manuscript conflicts:** reconcile the "monotone / multi-start remain future work"
-  statements with the completed 5-seed verification and the 24.7% solver-failure disclosure; label
-  0.06% / 21.7% as single-trajectory, not multi-start support.
+- **Manuscript conflicts — resolved (historical):** the earlier monotone-convergence and
+  deferred-multi-start claims are no longer in the final manuscript, which now reports the completed
+  five-seed verification and an honest solver-failure disclosure; 0.06% / 21.7% are labelled
+  single-trajectory, not multi-start support.
 - Fill in the commit hash / release tag (the current tree is not a git repository). `../paper/data/`
   is frozen and the two `supplement/` copies are byte-identical — no refresh needed. **Only conditional
   trigger:** if the lead asks to write the per-block breakdown of the 148 failures into JSON/md,

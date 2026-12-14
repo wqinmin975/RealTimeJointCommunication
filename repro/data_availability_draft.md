@@ -1,10 +1,11 @@
 # Data and Code Availability — draft (ready to adapt into the manuscript)
 
-> Usage: replace the "Data and Code Availability" subsection in
-> `paper/manuscript_peerj.tex` (currently L1315–1330, containing a large `[AUTHOR TODO]` block)
-> with the English paragraph in §1 below.
-> **All remaining `AUTHOR_TODO_…` placeholders must be filled by the authors; no DOI / URL /
-> version is invented here.** The only verified external DOI is Dryad
+> Status: the "Data and Code Availability" subsection is **already written into the final
+> `paper/manuscript_peerj.tex`** (within the complete Declarations section, L1371–1429) with **no
+> remaining TODO block**. The paragraph in §1 below is retained as a record of that text; it is not a
+> pending replacement task.
+> **The `AUTHOR_TODO_…` placeholders listed in §2 below are genuine author action items for the
+> repository/deposit; no DOI / URL / version is invented here.** The only verified external DOI is Dryad
 > `10.5061/dryad.2ngf1vj4r` (cited in the original manuscript, from the task background).
 > The licence choices are already decided by the authors (see §2, item 2) and are written into the
 > paragraph below: code = MIT, data = CC0-1.0, upstream AERPAW measurements = their original Dryad
@@ -60,12 +61,12 @@ deposit.
 
 ## §2. Author notes / items needing a decision
 
-1. **Route choice:** the original TODO at manuscript L1328 says "Choose EITHER the repository/Zenodo
-   route OR the Supplementary route, not both". This draft defaults to the **repository + Zenodo DOI**
+1. **Route choice (resolved in the final manuscript):** an earlier draft of the manuscript once
+   carried the note "Choose EITHER the repository/Zenodo route OR the Supplementary route, not both";
+   this is **now resolved in the final manuscript**, which follows the **repository + Zenodo DOI**
    route (PeerJ CS requires code and raw data to be available at submission) and additionally provides
-   a **Supplementary Data S1** (aggregated CSV/JSON). If the editorial office requires one route only,
-   delete the Data S1 sentence and keep just the repository/Zenodo path, or vice versa.
-   `AUTHOR TODO`: confirm and edit according to feedback.
+   a **Supplementary Data S1** (aggregated CSV/JSON). The genuine remaining action item is to supply
+   the repository URL and Zenodo DOI in the deposit and `CITATION.cff` (see item 2).
 2. **Remaining placeholder list (none may be fabricated):**
    - `AUTHOR_TODO_REPOSITORY_URL` — public repository URL.
    - `AUTHOR_TODO_ZENODO_DOI` — register the Zenodo deposit first, then fill this in; **never invent
@@ -77,16 +78,16 @@ deposit.
      data in `repro/supplement/` (all CSV/JSON, including the self-collected UWB-derived
      `measured_tracks.json`) = **CC0-1.0**, upstream AERPAW measured data = its **original Dryad
      licence**. `repro/LICENSE` and `repro/CITATION.cff` are synchronised by the lead.
-3. **Other `[AUTHOR TODO]` items to handle at the same time** (all in `manuscript_peerj.tex`):
-   funder-role statement (L1312), Competing Interests (L1333),
-   Author Contributions / CRediT (L1337), Ethics statement (L1343).
+3. **Manuscript declaration sections:** funder-role (Funding Statement), Competing Interests,
+   Author Contributions / CRediT and Ethics are all complete in the final manuscript (no action
+   needed).
 4. **Consistency of reported values:** the sources of 13.3/227 ms, 17×, 0.06%, 21.7% and
    136,987/−0.02 dB/5.4 dB are in `repro/provenance.md`; until the ruling on the two independent
    timing runs (provenance §A) is made, do not make new timing assertions in the Data Availability
    statement.
-5. **Keep the Dryad DOI:** `10.5061/dryad.2ngf1vj4r` is a real DOI (cited in the original manuscript)
-   and may be kept; however manuscript L1325 already states "The Dryad DOI alone does NOT satisfy this
-   requirement", so a Zenodo DOI / repository / Data S1 is required in addition.
+5. **Keep the Dryad DOI:** `10.5061/dryad.2ngf1vj4r` is a real DOI (cited in the manuscript)
+   and may be kept; however the final manuscript already states "The Dryad DOI alone does NOT satisfy
+   this requirement", so a Zenodo DOI / repository / Data S1 is required in addition.
 6. **UWB mobility statistics (recommended sentence, so reviewers do not assume data are missing):**
    the derived speed statistics `measured_tracks.json` ship with the repository / Data S1 under
    **CC0-1.0**, and the main simulation reads only that file; the external `E:\data` raw UWB data are
