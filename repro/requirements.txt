@@ -1,4 +1,4 @@
-# Reproduction requirements — PeerJ Computer Science resubmission
+# Reproduction requirements — IEEE TVT submission
 # ---------------------------------------------------------------------------
 # Third-party packages verifiable from the authoritative scripts' imports:
 #   sim_analysis_3gpp.py : numpy, scipy, cvxpy, clarabel, matplotlib

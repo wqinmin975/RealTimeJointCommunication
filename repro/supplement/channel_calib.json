@@ -1,5 +1,7 @@
 {
  "model": "3GPP TR 38.901 ULA / ULA-Los",
+ "data_mode": "analytic-model-evaluation",
+ "provenance_note": "Closed-form evaluation of the calibrated TR 38.901 path-loss and rate model at the stated altitudes/ranges (path-loss offset PL_CALIB_OFFSET_DB=-1.7 dB from Mendeley 10.17632/8p6r8ft4fz.2 v2, CC BY 4.0). These are model outputs, not measured data.",
  "carrier_Hz": 3500000000.0,
  "G_tx_dBi": 4.0,
  "G_rx_dBi": 2.0,
@@ -8,42 +10,43 @@
  "B_per_link_MHz": 3.3333333333333335,
  "path_loss_dB": {
   "h=50": {
-   "d3D_100m": 82.88,
-   "d3D_200m": 89.5,
-   "d3D_300m": 93.38
+   "d3D_100m": 81.18,
+   "d3D_200m": 87.8,
+   "d3D_300m": 91.68
   },
   "h=100": {
-   "d3D_100m": 82.88,
-   "d3D_200m": 89.5,
-   "d3D_300m": 93.38
+   "d3D_100m": 81.18,
+   "d3D_200m": 87.8,
+   "d3D_300m": 91.68
   },
   "h=150": {
-   "d3D_100m": 86.76,
-   "d3D_200m": 89.5,
-   "d3D_300m": 93.38
+   "d3D_100m": 85.06,
+   "d3D_200m": 87.8,
+   "d3D_300m": 91.68
   }
  },
  "achievable_rate_Mb_s": {
   "h=50": {
-   "d3D_100m": 61.84,
-   "d3D_200m": 54.5,
-   "d3D_300m": 50.21
+   "d3D_100m": 63.72,
+   "d3D_200m": 56.39,
+   "d3D_300m": 52.1
   },
   "h=100": {
-   "d3D_100m": 61.84,
-   "d3D_200m": 54.5,
-   "d3D_300m": 50.21
+   "d3D_100m": 63.72,
+   "d3D_200m": 56.39,
+   "d3D_300m": 52.1
   },
   "h=150": {
-   "d3D_100m": 57.55,
-   "d3D_200m": 54.5,
-   "d3D_300m": 50.21
+   "d3D_100m": 59.43,
+   "d3D_200m": 56.39,
+   "d3D_300m": 52.1
   }
  },
- "demand_ramp_Mb_s": [
+ "demand_bounds_Mb_s": [
   30.0,
   62.0
  ],
+ "demand_source": "trace-shaped demand proxy: Azure LLM Inference Trace 2024 (ContextTokens), linear-scaled to mean 46 Mb/s, clipped to the above bounds",
  "P_range_W": [
   0.01,
   1.0

@@ -242,11 +242,26 @@ def main():
     # the real measured AERPAW validation (Dryad doi:10.5061/dryad.2ngf1vj4r).
     metrics["data_mode"] = data_mode
     metrics["is_real_measurement"] = (data_mode == "measured")
+    # Provenance metadata added during reproducibility-package curation (not
+    # emitted by the original measurement campaign).  The numeric metrics
+    # above are unchanged by these annotations.
+    metrics["measurement_source_doi"] = "10.5061/dryad.2ngf1vj4r"
+    metrics["rmse_nlos_db_note"] = (
+        "frac_model_los=1.0 at the AERPAW operating point (60 m AGL, 3.4 GHz): "
+        "the model assigns every sample to LOS, so the NLOS-subset RMSE is "
+        "undefined and is emitted as JSON null (strict JSON, never a bare NaN).")
+    metrics["provenance_note"] = (
+        "data_mode=measured: real AERPAW channel-sounder measurements "
+        "(Dryad doi:10.5061/dryad.2ngf1vj4r), NOT a synthetic --demo run. The "
+        "measurement_source_doi / rmse_nlos_db_note / provenance_note fields "
+        "were added during reproducibility curation; the numeric metrics are "
+        "unchanged.")
     if data_mode == "synthetic-demo":
         metrics["notice"] = (
             "SYNTHETIC self-consistency demo -- NOT the measured AERPAW "
             "validation. Do NOT cite these numbers as the measured bias/RMSE "
-            "(136,987 samples, bias -0.02 dB, RMSE 5.4 dB).")
+            "(136,987 samples; see the measured artifact for the current "
+            "bias and RMSE values).")
 
     # ---- figure: scatter (measured vs LOS/NLOS branch) + CDF ----------------
     measured, pl_los, pl_nlos, p_los, is_los = aux

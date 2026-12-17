@@ -49,7 +49,16 @@ from channel_3gpp import F_C, N_0  # noqa: F401  (kept for call-site clarity)
 # =====================================================================
 # Scenario-level (median) small-scale parameters.  ULA-Los assumes a UAV
 # altitude of 100 m, which matches the 50--150 m band studied here.
-ULA_LOS_DELAY_SPREAD_S = 58e-9        # delay spread
+# Delay spread (TR 38.901 Table 7.8.3-1 ULA-Los nominal value: 58 ns).
+# Calibrated to measurement: the Mendeley "A2G CIR measurements" dataset
+# (DOI 10.17632/8p6r8ft4fz.2, v2, CC BY 4.0) gives a median RMS delay spread
+# of 33.9 ns across six scenario/height groups at 3.6 GHz.  In the PDP
+# generator below the cluster delays are scaled to mean ~= ds, but the
+# power-weighted RMS delay spread about the mean realized by the exponential
+# PDP is r * ds with r = 0.327 (Monte Carlo over 1000 seeds, std 0.032;
+# r is scale-invariant).  ds is therefore set to ds_new = 34 ns / r ~= 104 ns
+# so that the generated power-weighted RMS matches the measured median.
+ULA_LOS_DELAY_SPREAD_S = 104e-9
 ULA_LOS_ANG_SPREAD_DEG = 4.0          # angular spread (AS_AoD = AS_AoA)
 ULA_LOS_R_XPR_DB = 3.0                # XPR for the aerial case
 ULA_LOS_K_FACTOR_DB = 7.0             # Rician K of the first (LOS) cluster

@@ -1,131 +1,93 @@
-# `repro/supplement/` manifest
+# `repro/supplement/` manifest (Phase B final, 2026-12-15/16)
 
-PeerJ CS supplementary-file limits: **≤ 50 MB total, ≤ 30 MB per file, machine-readable (CSV/JSON)**.
-This directory contains **only machine-readable CSV/JSON inputs and aggregated results**; PDF, fonts
-(`.pfb/.tfm/.map/.fd`), images, `.tex`, `.pyc`, `.zip` and `.md` are excluded (`.md` documentation
-lives in `repro/` itself).
+This directory holds **only machine-readable CSV/JSON** inputs and aggregated results that back the
+IEEE TVT manuscript figures and tables. PDF, fonts (`.pfb/.tfm/.map/.fd`), images, `.tex`, `.pyc`,
+`.zip` and `.md` are excluded (documentation lives in `repro/` itself).
 
-Measured (2026-11-12): **11 files, 268,285 B = 0.2559 MiB**, far below both limits.
+**Measured 2026-12-16: 13 files, 329,668 B = 0.3144 MiB.** Largest single file 203,363 B
+(`measured_tracks.json`); every file is far below 30 MB and the total is far below 50 MB
+(IEEE `Data_S1.zip` budget <= 30 MB).
 
-> **Data licence:** all CSV/JSON files in this directory, including the self-collected UWB-derived
-> `measured_tracks.json`, are released under **CC0-1.0**. The upstream AERPAW measured data set
-> (Dryad doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r)) remains under its
-> original Dryad licence; the raw per-flight CSVs are not redistributed here.
-
----
-
-## 1. Per-file list (size / source script / supported figure)
-
-| File | Size (B) | Type | Source script + function/line | Manuscript figure / table / value supported | Note |
-|------|---------:|------|-------------------------------|---------------------------------------------|------|
-| `measured_tracks.json` | 203,363 | input | `extract_measured_tracks.py:205` (derived from external `E:\data` UWB `.pkl`) | A1's measured kinematics `load_measured_speed_profile()` :194 → all ablation/convergence results | raw UWB source **not shipped / UNVERIFIED**; this derived JSON is the input needed for reproduction |
-| `ablation.csv` | 604 | aggregated result | `sim_analysis_3gpp.py:892` (`main()` → `run_variant()` :878) | tab:abl, tab:lat, fig:ablation; 13.3 / 227 ms, 17.1×, 50 ms attainment | **provenance caveat retained**: see `provenance.md` §B (high-confidence 3GPP version by content, generation process/time UNVERIFIED) |
-| `opt_gap_3gpp.csv` | 2,715 | per-step figure data | `opt_gap_3gpp.py:117` (`np.savetxt`) | fig:gap two curves; columns `step,J_v4,J_v5,J_ref,gap_v4_pct,gap_v5_pct,acc_gap_v5_v4_pct` | 40 steps (41 rows including header) |
-| `opt_gap_3gpp.json` | 1,009 | aggregated result | `opt_gap_3gpp.py:138` | tab:gap, fig:gap_bar; 0.06%, 21.7%, mean_J, mean_lat_ms | `mean_lat_ms` 225.724 / 14.6105 belong to **another independent timing run**, see `provenance.md` §A |
-| `aerpaw_validation.json` | 957 | measured aggregate | `validate_aerpaw.py::validate()` :99 → `main()` :276 | abstract / fig:aerpaw: 136,987, bias −0.02 dB, RMSE 5.4 dB | **real measured** (`data_mode="measured"`); bare `NaN`→JSON `null`, see §4 |
-| `aerpaw_validation_detail.json` | 3,608 | measured detail | `aerpaw_validation_detail.py:143` | fig:aerpaw per-flight / per-distance bins / single-slope fit; `ALL` n=136987, bias −0.0239, rmse 5.3916 | needs the 17 GB Dryad raw CSVs to recompute |
-| `channel_calib.json` | 1,140 | figure source | `make_channel_fig.py:126` | fig:chcalib (3.5 GHz path loss / achievable rate) | — |
-| `fading_calib.json` | 707 | figure source | `make_fading_fig.py:106` | fig:fading (shadowing / fast-fading calibration) | — |
-| `calib_official.json` | 1,629 | figure source / calibration | `calibrate_official_fading.py:205` | small-scale Rician K vs. official 5G Toolbox cross-check | raw source `D:/matlab_work/cdl_data.json` **not shipped / UNVERIFIED** |
-| `convergence_multistart_traces.csv` | 21,004 | convergence traces | `sim_analysis_3gpp.py` (exp-worker's `--multistart`) → `paper/data/` | fig:conv subsequent multi-start convergence verification; columns `seed,block_index,J` (**800 data rows = 5 seed × 160 blocks**, contiguous block_index 1..160 per seed; + header = 801 rows). `seed=0` all 160 rows = original single-trajectory underlying data (see `provenance.md` §D) | **§2**: finalised snapshot; from the 2026-11-12 re-run |
-| `convergence_multistart_summary.json` | 31,549 | aggregated result | same → `paper/data/` | multi-start convergence statistics (J_initial/J_final, convergence rounds, `solver_failures` definition) + environment/command metadata | **§2**: **one-time schema alignment** (30,758 → 31,549 B) then **finalised**, not continuously edited; not UNVERIFIED / pending |
-
-**TOTAL = 268,285 B = 0.2559 MiB (11 files)** — largest single file 203,363 B (`measured_tracks.json`),
-≤ 30 MB; total ≤ 50 MB.
+Licence: our own curated CSV/JSON (including the UWB-derived `measured_tracks.json`) are **CC0-1.0**;
+the upstream AERPAW (Dryad 10.5061/dryad.2ngf1vj4r), Mendeley CIR (10.17632/8p6r8ft4fz.2, CC BY 4.0)
+and Azure trace (CC BY 4.0) data remain under their original licences and are **not redistributed**
+in raw form. See `data_availability_draft.md`.
 
 ---
 
-## 2. Finalised-snapshot consistency (the two multi-start files, verified, not stale)
+## 1. Per-file list (final size / SHA-256 / source / role)
 
-`convergence_multistart_*.{csv,json}` are **snapshot copies** of `paper/data/`, taken on **2026-11-12**
-(`summary.json` self-reports `utc_timestamp = 2026-11-12T12:20:35.473633+00:00`). `paper/data/` is
-**now finalised, no longer edited**: the earlier 30,758 → 31,549 B change was exp-worker's **one-time
-schema alignment** (adding `rounds_to_1e-3` / `rounds_to_1e-2` / `solver_failures` / `label`
-compatibility aliases to `per_seed` plus a top-level `environment` version block, to be consumed by
-`paper/make_peerj.py::load_multistart()`), **not continuous editing**; that re-run's UTC is the
-12:20:35.473633+00:00 above, matching the snapshot time.
+SHA-256 is of the file as shipped. UTC timestamps are the producing run's own metadata where present.
 
-**Verified (once by exp-worker and once by this package)**: both copies are **byte-identical** to the
-finalised `paper/data/` products (`traces.csv` SHA-256
-`dbe7d31a39a48240e2c4cc7d41423e579166df5e1529a1f2c7845293a924bbd7`, `summary.json`
-`db049b65f68472d7007701c6456df1340e69aec7e472a8693d8a423064938707`), and pass strict validation:
-`summary.json` `json.loads(parse_constant=reject)` OK, `seeds=[0,1,2,3,4]`, `per_seed=5`;
-`traces.csv` **800 data rows**, header `seed,block_index,J`, all `J` finite. **No refresh needed.**
-These products **really exist and are verified (not UNVERIFIED / pending)**, but come from
-**exp-worker's re-run in the isolated virtual environment `.venv_exp`** (exact versions recorded in
-those JSON `environment` / `software` blocks, **not** the 2026-10-07 run that generated the submission
-figures, and **not** a version pin for the original submission environment).
+| File | Bytes | SHA-256 | data_mode | Source script / producer | Supports |
+|------|-----:|---------|-----------|--------------------------|----------|
+| `ablation.csv` | 628 | `13f0fab25d01c36af9bc9e7b7af5f1489643ea9ac4947a9de52bba5563c8b811` | simulation aggregate | `sim_analysis_3gpp.py` `main()` -> `run_variant()`, write at `:892` | Tab. latency/ablation, Fig. ablation; v4 248.91 ms, v5 20.41 ms, 12.2x, 50 ms attainment |
+| `opt_gap_3gpp.csv` | 2,712 | `3a1a0f0810cfc40f94892df64aa69c12b138399c7d9249127ee95d44477916f2` | simulation aggregate | `opt_gap_3gpp.py` `np.savetxt` | Fig. gap curves; columns `step,J_v4,J_v5,J_ref,gap_v4_pct,gap_v5_pct,acc_gap_v5_v4_pct`, 40 steps |
+| `opt_gap_3gpp.json` | 1,002 | `6cab1958d9b902c5a7eda30fbb45936e4bdb1d92bb343d2515b47e2a290f5b05` | simulation aggregate | `opt_gap_3gpp.py` | Tab. gap; J 0.55126/0.57614/0.55259, +4.51% acc cost, 17.1x gap-run speedup |
+| `aerpaw_validation.json` | 927 | `d97c479173cbc19722d8ca0b3b6f060ce4515051c9587174483b235477e66203` | `measured` | `validate_aerpaw.py::validate()` -> `main()` | Abstract / Fig. AERPAW; n=136,987, bias +1.502 dB, RMSE 5.594 dB, LOS RMSE 5.646 dB |
+| `aerpaw_validation_detail.json` | 3,612 | `7abc059bce2ea54955cc26cbbbea866769193e4d1b4d23e9139bfba5429db744` | `measured` | `aerpaw_validation_detail.py` | Fig. AERPAW per-flight / per-distance / slope detail; recompute needs Dryad CSVs |
+| `channel_calib.json` | 1,614 | `fe162c97561ba9c3842c77d3cbc6fc32865fabbfc0b804bc05a6ef3917a469fc` | `analytic-model-evaluation` | `make_channel_fig.py` | Fig. channel calibration; 3.5 GHz PL/rate with PL offset -1.7 dB; analytic model output, not measured |
+| `fading_calib.json` | 1,609 | `6b982b72d8eb15d2b021a6cee33d216be403337c3a30bc73f1a63cd767a28abf` | `simulated` | `make_fading_fig.py` | Fig. fading; ds 104 ns, rate mean 43.81/sd 8.66/CV 0.198, K=7 model, estimated K 11.244 (synthetic diagnostic only) |
+| `calib_official.json` | 1,626 | `358258276ced46d94f2081ce54be3af2778197418ae8855b12d964e947cd37fa` | official-model cross-check | `calibrate_official_fading.py` | Official CDL-D/A + self-written ULA-Los/NLOS K & CV; trajectory rates 66.64/64.01/65.77 Mb/s |
+| `convergence_multistart_traces.csv` | 20,992 | `1ac35b2195a88bb14af41610f55d3181e257052a3d6709132dc896dd522543c8` | simulation trace | `sim_analysis_3gpp.py --multistart` -> `paper/data/` | Fig. convergence verification; `seed,block_index,J`, 800 data rows = 5 seed x 160 blocks |
+| `convergence_multistart_summary.json` | 36,069 | `6bd2aaa63699cc0663ccc06fa88daaa6cf312ffcfddd5e66499ff32d0cff05d6` | simulation aggregate | same -> `paper/data/` | Multi-start stats; J_final mean 0.547990, std(ddof1) 0.000931, solver_fail 150/600, mono violations 2, conv(1e-3)=1.0 |
+| `measured_tracks.json` | 203,363 | `bd31d8879ef6fd2001768c6f9e95fe91a07cdcfa006f7b7227c9ccb26889d979` | derived-from-external-UWB | `extract_measured_tracks.py` (external `E:\data` `.pkl`) | Mobility input for `load_trace_demand` speed profile; raw UWB source not shipped |
+| `azure_trace_demand.json` | 8,047 | `3fd3f1529e26755d346ab05dd2d7f6bae1cc0d7f904db42a42980ad29cfe7e6d` | trace-shaped proxy | `azure_trace_demand_gen.py` | (40,5) demand proxy consumed by `load_trace_demand()`; pre-clip 46, post-clip 40.95 Mb/s, 166/200 at bounds |
+| `mendeley_cir_calibration_input.json` | 47,467 | `55d32a10ce3f7ca883d7e70db29bd15b41baf31ca79e28517fa32baaace57d27` | `L1 external raw -> L2 derived` | `repro/parse_mendeley_cir.py` | Mendeley CIR v2 hashed raw inventory + fitted PL offset / RMSDS; application status recorded in `application_status` |
 
-`convergence.png`'s **original run** per-point bytes were never written to disk (UNVERIFIED); **but
-the single-trajectory seed-0 curve's machine-readable underlying data is now recoverable**: the
-`seed=0` all-160-rows in `traces.csv` / `per_seed_traces["0"]` in `summary.json`, verified **bit-for-bit**
-by an independent re-run of the unmodified original file (`max|ΔJ|=0.0`). **There is no standalone
-`convergence.csv` / `solver_status.csv` / `solver_events.csv`** — do not look for them or list them as
-pending.
-
-`summary.json` contains `per_seed` / `per_seed_traces` / `aggregate` / `definitions` / `software` /
-`environment` / `command` / `utc_timestamp` / `seed0_reference` / `figure_integrity` plus the
-compatibility fields above, and can be consumed directly by
-`paper/make_peerj.py::load_multistart()` (`STATS_FILE = paper/data/convergence_multistart_summary.json`,
-verified by exp-worker with real source to return non-None). This package's self-check only does strict
-JSON parsing, **no schema assertions**.
-
-**Function-name freeze** (confirmed by exp-worker, no planned renames; `provenance.md` line numbers
-are stable when located by function name):
-changed `solve_unaccel` / `convergence_experiment` / `main` (itself unchanged; only `__main__` gained
-an argparse branch); added `run_convergence_multistart`, `_ORIGINAL_UAVS0`, `_poor_init`,
-`_plot_convergence`, `_agg`, `_trace_metrics`, `_write_summary_md`; `run_variant` /
-`FastSCASolver` unchanged.
-
-**Conditional refresh trigger (only possible later change)**: as of finalisation, lead has **not**
-asked to write the per-block breakdown of "all 148 failures in the UAV position block" into JSON/md.
-If asked later, exp-worker will re-run (**changing hashes and UTC**) and **notify this package first**
-to resynchronise the two copies; until then these two copies are finalised and need no action.
-
-```bash
-cp paper/data/convergence_multistart_traces.csv repro/supplement/
-cp paper/data/convergence_multistart_summary.json repro/supplement/
-```
-
-Refer to these as a "subsequent multi-start convergence verification", not as the original
-`convergence.png` underlying data bytes (see `provenance.md` §D).
+**TOTAL = 329,668 B = 0.3144 MiB (13 files).**
 
 ---
 
-## 3. Files explicitly excluded (not in supplement/)
+## 2. Source-vs-copy consistency (verified 2026-12-16)
 
-| Excluded item | Reason |
-|---------------|--------|
-| `opt_gap.csv` | **HISTORICAL prototype** (`opt_gap.py`, idealized free-space channel); `opt_gap_3gpp.py` documents "the two are not comparable"; must not be mixed into manuscript aggregates |
-| `convergence_multistart_summary.md` | `.md` document, not machine-readable data; kept in `paper/data/` |
-| all `*.png` / `*.pdf` | PDF/PPT/images do not count as raw data and violate "CSV/JSON only" |
-| fonts `*.pfb/.tfm/.map/.fd`, `*.tex/.cls/.sty` | typesetting assets, not data |
-| `*.pyc` / `__pycache__/` | compiled cache |
-| `*.zip` / `*.tar.gz` | archive containers; especially the AERPAW 17 GB `data.tar.gz`, which exceeds 50 MB / 30 MB |
-| AERPAW per-flight `f10.csv..f13.csv` | **17 GB raw package not shipped** (`aerpaw_data/` contains only `README.md`); authors download from Dryad doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r) or make a documented machine-readable subset (Data S1). Per-flight CSVs are ~20 MB, technically admissible (still ≤50 MB / ≤30 MB), but **redistribution is governed by the original Dryad licence of the upstream data and is not asserted here; this package did not copy or publish them** |
-| `.py` source | code is archived via **repository + Zenodo DOI** (see `data_availability_draft.md`), **not duplicated in `supplement/`**; `supplement/` holds only CSV/JSON inputs and aggregated results |
-| root historical prototype outputs `mpc_evolution.png` / `v*_evolution.png` etc. | historical prototype products; the manuscript uses only `paper/figs/` |
+The 8 root products and the 2 `paper/data/` products were copied into this directory and verified
+byte-identical (SHA-256 equal) to their sources:
 
----
+- `ablation.csv`, `aerpaw_validation.json`, `aerpaw_validation_detail.json`, `calib_official.json`,
+  `channel_calib.json`, `fading_calib.json`, `opt_gap_3gpp.csv`, `opt_gap_3gpp.json` <- repo root;
+- `convergence_multistart_summary.json`, `convergence_multistart_traces.csv` <- `paper/data/`.
 
-## 4. Note on the `aerpaw_validation.json` modification (to avoid misreading it as changed measurements)
+`measured_tracks.json` matches the root copy. `azure_trace_demand.json` and
+`mendeley_cir_calibration_input.json` are curated in place (the latter gained `application_status`
+and 6 `scope` strings renamed from the old `fading_calib.json::measured_k_dB=11.2443` key to
+`estimated_k_dB_synthetic_series`; no pre-existing numeric value changed).
 
-- The original `rmse_nlos_db` was a **bare `NaN` token** (illegal JSON). Changed to **JSON `null`**
-  (strict `json.loads` passes). Reason: `frac_model_los=1.0`, no NLOS subset, so that RMSE is undefined.
-- Added 4 **provenance metadata fields**: `data_mode="measured"`, `is_real_measurement=true`,
-  `measurement_source_doi="10.5061/dryad.2ngf1vj4r"`, `rmse_nlos_db_note` / `provenance_note`.
-- **All measurement fields (`n_samples` / `bias_expected_db` / `rmse_expected_db` / `rmse_los_db` /
-  `frac_model_los` / `source` / `f_hz`) were left value-for-value unchanged.**
-- The demo product `aerpaw_validation_demo.*` never writes to this filename; its JSON carries
-  `data_mode="synthetic-demo"` and a `notice`, keeping it separate from the measured values.
+Multi-start provenance: `summary.json` self-reports
+`utc_timestamp=2026-12-15T07:28:04.476958+00:00`, `seeds=[0,1,2,3,4]`, `per_seed=5`, and
+`figure_integrity.committed_figure_written_by_this_run=false` (the run did not touch
+`paper/figs/`). Its `seed0_reference` records that the refactored seed-0 curve no longer matches the
+pristine single run within 1e-9 (`max_abs_diff=2.139e-9`, `matches_within_1e-9=false`) after the
+Phase B PL-offset change to the channel; this is recorded, not asserted as a failure. Refer to these
+files as a "multi-start convergence verification", not as the original figure's raw bytes.
 
 ---
 
-## 5. Re-run self-check (mandatory after authors add/remove files)
+## 3. Excluded files (not in supplement/)
 
-See the Python snippet in `repro/README.md` §"Dataset Information": it prints each file's size and the
-total, asserts `<= 50 MB total` / `<= 30 MB each`, asserts only `.csv` / `.json` are present, and
-strictly parses every `.json` (`json.load(..., parse_constant=raise)`, rejecting bare NaN/Infinity).
+| Excluded | Reason |
+|----------|--------|
+| `opt_gap.csv` | HISTORICAL prototype on an idealised free-space channel; not comparable to `opt_gap_3gpp.py` |
+| `convergence_multistart_summary.md` | human-readable document, not machine-readable; kept in `paper/data/` |
+| `*.png`, `*.pdf`, fonts, `*.tex/.cls/.sty`, `*.pyc`, `*.zip`, `*.tar.gz` | typesetting/images/archives, not raw data |
+| AERPAW `f10.csv..f13.csv` | 17 GB raw package not shipped; authors download from Dryad 10.5061/dryad.2ngf1vj4r |
+| `data_raw/` (Mendeley `.mat`, Azure caches) | L1 upstream raw data, gitignored, not redistributed |
+| `.py` source | archived via repository + DOI; `azure_trace_demand_gen.py` and `repro/parse_mendeley_cir.py` are reproduction scripts, not data |
 
-This run's self-check result: **11/11 JSON passed strict parsing, 3/3 CSV parsed, size and type
-assertions all passed.**
+---
+
+## 4. `aerpaw_validation.json` note
+
+`rmse_nlos_db` is JSON `null` (not a bare `NaN`): `frac_model_los=1.0` at the operating point, so the
+NLOS-subset RMSE is undefined. The curation-added fields `data_mode="measured"`,
+`is_real_measurement=true`, `measurement_source_doi`, `rmse_nlos_db_note` and `provenance_note` do not
+alter any measurement value. `validate_aerpaw.py --demo` writes only `*_demo.*` files marked
+`data_mode="synthetic-demo"` and can never overwrite the measured artifact.
+
+---
+
+## 5. Re-run self-check (after authors add/remove files)
+
+Print per-file and total size; assert `<= 50 MB total`, `<= 30 MB each`, and only `.csv`/`.json`;
+strict-parse each `.json` with `json.load(..., parse_constant=raise)`. See `repro/README.md` for the
+snippet. This run: **13/13 files present, all JSON strict-parsed, all CSV parsed, size/type asserts passed.**

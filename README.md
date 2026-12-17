@@ -1,4 +1,4 @@
-# Real-time joint communication–compute scheduling for split foundation-model inference over airborne networks
+# Real-Time Joint Communication--Compute Scheduling for Split Foundation-Model Inference in UAV-Vehicular Aerial Networks
 
 > **Authoritative reproduction entry point: [`repro/README.md`](repro/README.md).**
 > This top-level README is a short orientation page. The complete, authoritative
@@ -12,8 +12,8 @@
 ## 1. Title
 
 - **Project / archive:** Simulation code and machine-readable results accompanying the manuscript
-  *"Real-time joint communication–compute scheduling for split foundation-model inference in UAV
-  edge networks"*, submitted to **PeerJ Computer Science**.
+  *"Real-Time Joint Communication--Compute Scheduling for Split Foundation-Model Inference in
+  UAV-Vehicular Aerial Networks"*, submitted to **Ad Hoc Networks**.
 - **Canonical citation metadata:** [`repro/CITATION.cff`](repro/CITATION.cff).
 - **Repository URL, archived release DOI and article DOI:** to be supplied by the authors before
   deposit (marked `AUTHOR TODO` in [`repro/CITATION.cff`](repro/CITATION.cff) and
@@ -52,7 +52,8 @@ be cited as such.
   results behind every figure and table are under [`repro/supplement/`](repro/supplement/), with a
   per-file provenance manifest in [`repro/SUPPLEMENT_MANIFEST.md`](repro/SUPPLEMENT_MANIFEST.md) and a
   numeric-value-to-script map in [`repro/provenance.md`](repro/provenance.md). All files are CSV or
-  JSON, within the PeerJ supplementary limits of **≤ 50 MB total and ≤ 30 MB per file**.
+  JSON, within the supplementary limits of **≤ 50 MB total and ≤ 30 MB per file** (the assembled
+  `paper/Data_S1.zip` is kept ≤ 30 MB).
 - **Synthetic vs. measured:** `validate_aerpaw.py --demo` produces a **SYNTHETIC self-consistency
   demonstration** whose numbers must never be confused with the real AERPAW validation. Demo outputs
   are written to separately named `*_demo.*` files and are labelled
@@ -106,7 +107,9 @@ python validate_aerpaw.py --demo
 
 The author-confirmed software environment (matching [`repro/requirements-frozen.txt`](repro/requirements-frozen.txt))
 is: **Python 3.13.14, CVXPY 1.9.2, CLARABEL 0.11.1, NumPy 2.5.2, SciPy 1.18.0, Matplotlib 3.11.1**.
-CLARABEL is the conic solver used by the authoritative scripts. A minimal install is:
+CLARABEL is the conic solver used by the authoritative scripts. Latency is single-machine
+wall-clock (`time.perf_counter()`) and fluctuates run to run; objective J is deterministic.
+A minimal install is:
 
 ```bash
 pip install numpy scipy matplotlib cvxpy   # CLARABEL ships with CVXPY
@@ -133,12 +136,16 @@ If you use this code or data, cite the manuscript and the archived release. Mach
 citation metadata (title, authors, year, article DOI and release DOI placeholders) is provided in
 [`repro/CITATION.cff`](repro/CITATION.cff); fill the `AUTHOR TODO` fields before deposit.
 
-- Underlying article: *"Real-time joint communication–compute scheduling for split foundation-model
-  inference in UAV edge networks,"* **PeerJ Computer Science** (year and DOI: `AUTHOR TODO`).
-- Measured data set: Gürses, A., & Sichitiu, M. L. (2026). *Air-to-ground channel sounding and path
-  loss measurements with a UAV at 3.4 GHz.* Dryad, doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r).
+- Underlying article: Wang Qinmin, Wang Zixin, Han Liang, Pei Fenggui, and Chen Chuxiang.
+  *"Real-Time Joint Communication--Compute Scheduling for Split Foundation-Model
+  Inference in UAV-Vehicular Aerial Networks,"* **Ad Hoc Networks**
+  (year and DOI: `AUTHOR TODO`).
+- Measured data sets: AERPAW A2G path loss, Dryad doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r);
+  Mendeley CIR v2 doi:[10.17632/8p6r8ft4fz.2](https://doi.org/10.17632/8p6r8ft4fz.2) (CC BY 4.0);
+  Azure LLM Inference Trace 2024 (CC BY 4.0, GitHub `Azure/AzurePublicDataset`; cite DynamoLLM,
+  HPCA 2025, arXiv:2408.00741).
 - Software dependencies (CVXPY, CLARABEL and related work) are cited in the manuscript bibliography
-  (`paper/manuscript_peerj.tex`).
+  (`paper/manuscript_ieee_tvt.tex`).
 
 ## 9. License & Contribution Guidelines
 
@@ -149,7 +156,7 @@ citation metadata (title, authors, year, article DOI and release DOI placeholder
   under [`repro/supplement/`](repro/supplement/) are curated snapshots — do not edit them directly.
   Issues and corrections may be reported through the repository's issue tracker. Author
   contributions, competing interests, ethics and funding statements are declared in the manuscript
-  (`paper/manuscript_peerj.tex`) and remain author action items.
+  (`paper/manuscript_ieee_tvt.tex`) and remain author action items.
 - **Data reuse:** the upstream AERPAW measured data set remains governed by its **original licence at
   the Dryad deposit** (doi:[10.5061/dryad.2ngf1vj4r](https://doi.org/10.5061/dryad.2ngf1vj4r));
   the raw per-flight CSVs are not redistributed here. The derived UWB data shipped in the repository

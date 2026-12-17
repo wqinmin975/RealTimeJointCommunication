@@ -10,7 +10,7 @@ adopted explicitly *instead of* an idealised free-space law, and it is why the
 acceleration drift measured there (+0.36%) did not reproduce in the ablation
 (+20% on the 3GPP channel).  This script re-runs the same experiment inside
 ``sim_analysis_3gpp`` so that the gap, the ablation, and the channel are one
-and the same setup: identical users, identical demand ramp, identical measured
+and the same setup: identical users, identical trace-shaped demand, identical measured
 speed profile, identical solver code path.
 
 Two gaps are reported and must not be conflated:
@@ -45,15 +45,19 @@ REF_ROUNDS = 30
 
 
 def build_scenario():
-    """Reproduce the ablation scenario exactly (same seed, users, ramp, tracks)."""
+    """Reproduce the ablation scenario exactly (same seed, users, demand, tracks).
+
+    Demand is the trace-shaped proxy from the Microsoft Azure LLM Inference
+    Trace 2024, loaded through the same ``S.load_trace_demand`` used by
+    ``sim_analysis_3gpp.main`` so that the two are element-wise identical.
+    """
     np.random.seed(123)
     users = S.make_users()
-    demands = [np.clip(S.DEMAND_LO + (S.DEMAND_HI - S.DEMAND_LO) * t / 39.0
-                       + np.random.randn(S.N_USER) * 2.0,
-                       S.DEMAND_LO, S.DEMAND_HI)
-               for t in range(N_STEPS)]
+    demands = S.load_trace_demand()
+    assert demands.shape == (N_STEPS, S.N_USER), (
+        f"trace demand shape {demands.shape} != ({N_STEPS}, {S.N_USER})")
     speed = S.load_measured_speed_profile(N_STEPS)
-    return users, np.array(demands), speed
+    return users, demands, speed
 
 
 def gap_pct(a, b):

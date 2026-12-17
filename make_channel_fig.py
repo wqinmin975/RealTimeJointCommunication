@@ -4,7 +4,7 @@ fig: paper/figs/channel_calib.png
   (a) 3GPP TR 38.901 ULA-Los path loss vs 3-D range, one curve per UAV
       altitude, with the free-space reference the previous model used.
   (b) Achievable rate vs range at the operating power/bandwidth, with the
-      demand ramp drawn on top -- showing that the rate constraint is active
+      demand bounds drawn on top -- showing that the rate constraint is active
       over part of the operating region (it was inactive under G0 = 1e-4).
 """
 import json
@@ -63,7 +63,7 @@ for h in alts:
         R.append(B_LINK_MHZ * np.log2(1.0 + p_w * g))
     ax.plot(d3, R, "-", lw=1.8, label=f"$h$={h} m")
 
-# demand ramp mapped onto the range axis for reference
+# demand bounds mapped onto the range axis for reference
 ax.axhline(S.DEMAND_LO, color="C2", ls=":", lw=1.4)
 ax.axhline(S.DEMAND_HI, color="C2", ls="--", lw=1.4)
 ax.text(310, S.DEMAND_LO + 0.6, "demand min", color="C2", fontsize=7.5, ha="right")
@@ -99,6 +99,13 @@ def rate_at(h, d, p_w):
 
 cal = {
     "model": "3GPP TR 38.901 ULA / ULA-Los",
+    "data_mode": "analytic-model-evaluation",
+    "provenance_note": (
+        "Closed-form evaluation of the calibrated TR 38.901 path-loss and rate "
+        "model at the stated altitudes/ranges (path-loss offset "
+        "PL_CALIB_OFFSET_DB=-1.7 dB from Mendeley 10.17632/8p6r8ft4fz.2 v2, "
+        "CC BY 4.0). These are model outputs, not measured data."
+    ),
     "carrier_Hz": F,
     "G_tx_dBi": ch3g.G_TX_DBI,
     "G_rx_dBi": ch3g.G_RX_DBI,
@@ -113,7 +120,10 @@ cal = {
         f"h={h}": {f"d3D_{int(d)}m": round(rate_at(h, d, 0.25), 2) for d in (100, 200, 300)}
         for h in alts
     },
-    "demand_ramp_Mb_s": [S.DEMAND_LO, S.DEMAND_HI],
+    "demand_bounds_Mb_s": [S.DEMAND_LO, S.DEMAND_HI],
+    "demand_source": ("trace-shaped demand proxy: Azure LLM Inference Trace "
+                      "2024 (ContextTokens), linear-scaled to mean 46 Mb/s, "
+                      "clipped to the above bounds"),
     "P_range_W": [S.P_MIN, S.P_MAX],
     "P_LOS": {
         f"h={h}": {

@@ -1,0 +1,442 @@
+{
+ "schema_version": 1,
+ "generator_script": "azure_trace_demand_gen.py",
+ "source": {
+  "dataset": "Microsoft Azure LLM Inference Trace 2024",
+  "repository": "https://github.com/Azure/AzurePublicDataset",
+  "documentation": "https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2024.md",
+  "download_url": "https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_code_1week.csv",
+  "file_name": "AzureLLMInferenceTrace_code_1week.csv",
+  "file_bytes": 691989454,
+  "license": "CC BY 4.0 (repo LICENSE; no independent dataset DOI)",
+  "citation": "J. Stojkovic, C. Zhang, I. Goiri, J. Torrellas, E. Choukse, 'DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency', HPCA 2025, arXiv:2408.00741",
+  "columns_used": [
+   "TIMESTAMP",
+   "ContextTokens"
+  ],
+  "columns_ignored": [
+   "GeneratedTokens"
+  ],
+  "verified_on": "2026-12-15"
+ },
+ "method": {
+  "caliber": "A (ContextTokens only)",
+  "users": "5 users = 5 different dates of the 'code' service trace",
+  "window": "contiguous 4.0 s anchored at 12:00:00 UTC per date",
+  "n_steps": 40,
+  "dt_s": 0.1,
+  "formula_raw": "d_raw(t) = C_t * b * 8 / DT / 1e6  [Mb/s]",
+  "formula_shape": "s(t) = C_t / mean_t(C_t)",
+  "formula_final": "d(t) = clip(DEMAND_REF * s(t), DEMAND_LO, DEMAND_HI)",
+  "DEMAND_REF": 46.0,
+  "DEMAND_LO": 30.0,
+  "DEMAND_HI": 62.0,
+  "proxy_assumption": "b (bytes/token) and DT=0.1 s are explicit proxy assumptions; the linear mean-calibration cancels their absolute values, so only the trace temporal shape survives. This is a trace-shaped demand proxy calibrated to the feasible region, NOT measured wireless traffic.",
+  "pre_clip_target_mean_Mb_s": 46.0,
+  "realised_post_clip_mean_Mb_s": 40.953472,
+  "cells_at_bounds": 166,
+  "cells_total": 200,
+  "clip_wording": "Pre-clip target mean 46 Mb/s; post-clip realised mean 40.95 Mb/s; 166/200 (83%) cells at the 30/62 Mb/s bounds. Report the realised post-clip mean, not 46. These are clipped-proxy statistics, not measured wireless traffic.",
+  "context_tokens_bins_note": "Per-bin integer ContextToken sums C_t (40x5) are computed by azure_trace_demand_gen.py::main() (variable 'series') and are persisted by the generator when it can reach the release asset. This shipped artifact predates that persistence and its source byte-range slices were not reachable during 2026-12 curation (curl error 56); C_t values are therefore NOT embedded here and MUST NOT be reconstructed by any other means. The demand[] proxy itself is unchanged and remains fully reproducible from load_trace_demand()."
+ },
+ "date_slices": [
+  {
+   "date": "2024-05-10",
+   "anchor_utc": "2024-05-10T12:00:00+00:00",
+   "window_seconds": 4.0,
+   "bin_width_s": 0.1,
+   "byte_offset_approx": 22617358,
+   "n_requests": 70,
+   "empty_bins": 8,
+   "min_bin_requests": 0,
+   "max_bin_requests": 5,
+   "context_sum_total": 234581
+  },
+  {
+   "date": "2024-05-11",
+   "anchor_utc": "2024-05-11T12:00:00+00:00",
+   "window_seconds": 4.0,
+   "bin_width_s": 0.1,
+   "byte_offset_approx": 117960436,
+   "n_requests": 14,
+   "empty_bins": 30,
+   "min_bin_requests": 0,
+   "max_bin_requests": 4,
+   "context_sum_total": 46235
+  },
+  {
+   "date": "2024-05-12",
+   "anchor_utc": "2024-05-12T12:00:00+00:00",
+   "window_seconds": 4.0,
+   "bin_width_s": 0.1,
+   "byte_offset_approx": 156735677,
+   "n_requests": 24,
+   "empty_bins": 27,
+   "min_bin_requests": 0,
+   "max_bin_requests": 3,
+   "context_sum_total": 36727
+  },
+  {
+   "date": "2024-05-13",
+   "anchor_utc": "2024-05-13T12:00:00+00:00",
+   "window_seconds": 4.0,
+   "bin_width_s": 0.1,
+   "byte_offset_approx": 202907408,
+   "n_requests": 96,
+   "empty_bins": 5,
+   "min_bin_requests": 0,
+   "max_bin_requests": 6,
+   "context_sum_total": 216582
+  },
+  {
+   "date": "2024-05-14",
+   "anchor_utc": "2024-05-14T12:00:00+00:00",
+   "window_seconds": 4.0,
+   "bin_width_s": 0.1,
+   "byte_offset_approx": 328874025,
+   "n_requests": 79,
+   "empty_bins": 2,
+   "min_bin_requests": 0,
+   "max_bin_requests": 5,
+   "context_sum_total": 191919
+  }
+ ],
+ "demand_shape": [
+  40,
+  5
+ ],
+ "demand": [
+  [
+   46.92144717602875,
+   30.0,
+   62.0,
+   62.0,
+   30.0
+  ],
+  [
+   59.816609188297434,
+   30.0,
+   30.0,
+   46.16523995530561,
+   62.0
+  ],
+  [
+   62.0,
+   62.0,
+   30.0,
+   62.0,
+   30.0
+  ],
+  [
+   62.0,
+   62.0,
+   30.0,
+   62.0,
+   55.8560642771169
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   32.10812895023421
+  ],
+  [
+   62.0,
+   30.0,
+   62.0,
+   54.30405112151517,
+   62.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   62.0,
+   30.0
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   36.531198345199506,
+   49.75849186375501
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  [
+   61.44027009860133,
+   62.0,
+   62.0,
+   54.87325816549852,
+   34.64878412246833
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   62.0,
+   55.741015741015744
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   53.24209768124775,
+   35.176089912932014
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   30.0,
+   61.656427972217436
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   30.0,
+   62.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   62.0,
+   30.0
+  ],
+  [
+   62.0,
+   62.0,
+   30.0,
+   32.49577527218328,
+   62.0
+  ],
+  [
+   62.0,
+   62.0,
+   30.0,
+   30.0,
+   43.23907481802218
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   62.0
+  ],
+  [
+   31.46921532434426,
+   30.0,
+   62.0,
+   30.0,
+   54.81104007419797
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   34.111890953996216
+  ],
+  [
+   62.0,
+   30.0,
+   62.0,
+   30.0,
+   30.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  [
+   60.224485359001804,
+   30.0,
+   62.0,
+   49.83535104486984,
+   38.37827416774785
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   62.0,
+   62.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   43.98186368211578,
+   62.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   62.0,
+   34.063954063954064
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   41.58045842256368
+  ],
+  [
+   62.0,
+   62.0,
+   48.79679799602472,
+   62.0,
+   30.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   62.0,
+   62.0
+  ],
+  [
+   48.64707712900874,
+   30.0,
+   30.8111198845536,
+   62.0,
+   30.0
+  ],
+  [
+   30.0,
+   30.0,
+   62.0,
+   62.0,
+   56.009462325251796
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ],
+  [
+   62.0,
+   30.0,
+   30.0,
+   30.0,
+   62.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   38.50218393033585,
+   56.086161349319234
+  ],
+  [
+   30.0,
+   62.0,
+   61.822637296811614,
+   30.0,
+   35.588347167294536
+  ],
+  [
+   30.0,
+   62.0,
+   30.0,
+   62.0,
+   30.0
+  ],
+  [
+   30.0,
+   30.0,
+   30.0,
+   30.0,
+   30.0
+  ]
+ ],
+ "per_user_stats": [
+  {
+   "date": "2024-05-10",
+   "min": 30.0,
+   "mean": 44.41297760688206,
+   "max": 62.0,
+   "n_clipped": 34,
+   "clip_fraction": 0.85,
+   "clip_hi": 14,
+   "clip_lo": 20
+  },
+  {
+   "date": "2024-05-11",
+   "min": 30.0,
+   "mean": 36.4,
+   "max": 62.0,
+   "n_clipped": 40,
+   "clip_fraction": 1.0,
+   "clip_hi": 8,
+   "clip_lo": 32
+  },
+  {
+   "date": "2024-05-12",
+   "min": 30.0,
+   "mean": 36.88576387943475,
+   "max": 62.0,
+   "n_clipped": 37,
+   "clip_fraction": 0.925,
+   "clip_hi": 7,
+   "clip_lo": 30
+  },
+  {
+   "date": "2024-05-13",
+   "min": 30.0,
+   "mean": 43.89827547995678,
+   "max": 62.0,
+   "n_clipped": 31,
+   "clip_fraction": 0.775,
+   "clip_hi": 13,
+   "clip_lo": 18
+  },
+  {
+   "date": "2024-05-14",
+   "min": 30.0,
+   "mean": 43.17034165455218,
+   "max": 62.0,
+   "n_clipped": 24,
+   "clip_fraction": 0.6,
+   "clip_hi": 9,
+   "clip_lo": 15
+  }
+ ]
+}

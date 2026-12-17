@@ -52,6 +52,17 @@ N_0 = 1.380649e-23 * 290.0   # W/Hz, thermal noise density at ~290 K
 B_REF_HZ = 10e6              # Hz, reference bandwidth (B_tot)
 G_REF = 1.0                  # retained for API compatibility
 
+# Empirical large-scale path-loss calibration offset (additive, dB).
+# Source: Mendeley Data "A2G CIR measurements", DOI 10.17632/8p6r8ft4fz.2,
+# v2, CC BY 4.0. This is the median of the six scenario/height PL offsets
+# measured at 3.6 GHz; it is applied as a frequency-independent additive dB
+# correction to the TR 38.901 path loss (the model already carries its own
+# 20*log10(f) term, so the offset does not change with carrier frequency).
+# It is applied to the ULA-Los branch only: the measurement set is open-field
+# (LOS-dominant) and carries no NLOS label, so the NLOS branch is left at the
+# standard coefficients.
+PL_CALIB_OFFSET_DB = -1.7
+
 
 def wavelength(f_hz: float) -> float:
     return F_C / f_hz
@@ -123,7 +134,9 @@ def path_loss_db(f_hz, uav, user, los_mask, shadow_sigma=0.0, rng=None):
                - 0.6 * (h_uav - 1.5))
     pl_nlos = np.maximum(pl_los, pl_nlos)
 
-    pl = np.where(los_mask, pl_los, pl_nlos)
+    # Calibration offset applies to the ULA-Los branch only (see the
+    # PL_CALIB_OFFSET_DB definition above); NLOS stays at the standard law.
+    pl = np.where(los_mask, pl_los + PL_CALIB_OFFSET_DB, pl_nlos)
 
     if shadow_sigma > 0.0:
         assert rng is not None, "shadow fading requested without rng"

@@ -14,7 +14,13 @@ venv/
 # ---- Private agent / project data (must not be public) ----
 .workbuddy/
 
-# ---- Paper draft (pending submission, contains unfilled AUTHOR TODOs) ----
+# ---- L1 external raw data (downloaded upstream; NOT redistributed) ----
+# Mendeley CIR v2, AERPAW, Azure trace caches, etc. live here; the derived
+# machine-readable inputs are curated into repro/supplement/ instead.
+data_raw/
+
+# ---- Manuscript & submission materials (kept out of the public code repo;
+#      published separately via the journal) ----
 paper/
 paper_work/
 

@@ -1,4 +1,4 @@
-# Conda environment — PeerJ Computer Science resubmission
+# Conda environment — IEEE TVT submission
 # ---------------------------------------------------------------------------
 # Packages below are those verifiable from the authoritative scripts' imports:
 #   numpy, scipy, cvxpy, clarabel, matplotlib  (Python itself is AUTHOR TODO).

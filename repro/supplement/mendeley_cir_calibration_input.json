@@ -1,0 +1,1055 @@
+{
+  "artifact": "mendeley_cir_calibration_input",
+  "generated_utc": "2026-12-15T06:35:00.868495+00:00",
+  "generated_by": "data_raw/mendeley_a2g_cir_v2/parse_mendeley_cir.py",
+  "purpose": "L1 external measured raw -> L2 calibrated model parameters. Data preparation only; no simulation run, no simulation .py modified.",
+  "source": {
+    "dataset": "Measured A2G Channel Dataset (CIR) in Multiple Scenarios",
+    "doi": "10.17632/8p6r8ft4fz.2",
+    "version": 2,
+    "license": "CC BY 4.0",
+    "download_url": "https://data.mendeley.com/public-api/zip/8p6r8ft4fz/download/2",
+    "landing_page": "https://data.mendeley.com/datasets/8p6r8ft4fz/2",
+    "note": "v1 (...fz.1) is superseded and was NOT downloaded or cited."
+  },
+  "data_provenance": {
+    "measurement_carrier_GHz": 3.6,
+    "measurement_bandwidth_MHz": 61.44,
+    "bandwidth_semantics": "61.44 MHz is the measurement sampling/acquisition bandwidth that sets the PDP tap spacing (16.276 ns); it is NOT the simulation per-link bandwidth (10 MHz) and must not be conflated.",
+    "scenarios": [
+      "sports_field",
+      "farmland",
+      "over_water"
+    ],
+    "flight_altitudes": "two flight altitudes; only the 10 m level is literally confirmed in the dataset README, the second is labelled by its file suffix and is not asserted as officially confirmed.",
+    "site": "Nanjing University of Aeronautics and Astronautics (per guidemanual.pdf)"
+  },
+  "frequency_policy": {
+    "system_operating_point_Hz": 3500000000.0,
+    "measurement_carrier_Hz": 3600000000.0,
+    "fold_term": "20log10(3.5/3.6)",
+    "fold_db": -0.2447,
+    "explanation": "F_HZ stays 3.5 GHz. path_loss_db() contains the same 20log10(f) term as the measurement, so the fitted additive PL offset is frequency-invariant: (PL_meas@3.6 - FOLD) - PL_std@3.5 equals PL_meas@3.6 - PL_std@3.6. Fit is therefore done at 3.6 GHz and the resulting constant is written into the 3.5 GHz system."
+  },
+  "three_layer_attribution": {
+    "L1": "Mendeley CIR v2 raw .xlsx/.mat (this download, hashed below)",
+    "L2": "fitted PL offset / small-scale K / RMSDS in this JSON",
+    "L3": "simulation outputs (produced later by team-lead after load-experiment closeout)"
+  },
+  "file_hashes": {
+    "zip_sha256": "55d31016aa76d44c75ec07efc5f9246bc21d6ab4274ce56b5a3b55eb4e5e734e",
+    "zip_bytes": 2858050,
+    "extracted_files": {
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/guidemanual.pdf": {
+        "sha256": "36f6b57622ce84abc4516e12feda37500fbb4b7e3131bb74126286deffec4cd3",
+        "bytes": 680251
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/README!.txt": {
+        "sha256": "062d98085b52f8b5d962289415ef7e211b4bf4e4ef78f158ee480f342eaff4b2",
+        "bytes": 1898
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP10.mat": {
+        "sha256": "ef5c39e1d652d6eb42b1b69462d0e41dca75e432f54c776dc551e9cb3923f15a",
+        "bytes": 89962
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP10_delay.mat": {
+        "sha256": "92734c27c454f1c610da956fe063af9ad94709e4740e7bfa7fb6f03384c51d85",
+        "bytes": 893
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP10_time.mat": {
+        "sha256": "9943343b85c6e9c2407f99e4c0861126b0d307353066ad1cee9ea5833c7810fe",
+        "bytes": 1350
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP15.mat": {
+        "sha256": "58b3d8b6bc998e9bc360264d691e0f66a834fb12fcae108aafc2dcb0af37799c",
+        "bytes": 145039
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP15_delay.mat": {
+        "sha256": "21f15fdf970285617ce9c1da2bc15dfd78045c3ab110e5ba8f035d73867b790c",
+        "bytes": 893
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP15_time.mat": {
+        "sha256": "93073de97c8164c9a3a3e0113cf0c4eb2a755b4f5ffa0761c294e8b1ed0070e7",
+        "bytes": 1194
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP10.mat": {
+        "sha256": "6bfd6f1b1dd5dce3abbc0f9548c5c9f6cbddce5a575c7c9e2e7b9312cbf05684",
+        "bytes": 92920
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP10_delay.mat": {
+        "sha256": "10058acc62992efa10afca6fe5244260a02964de7b7972bf08f9b7f81b461852",
+        "bytes": 893
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP10_time.mat": {
+        "sha256": "19d7a95722fc3997d473ee7a788f49defec887cbd034141601f2b376a1bd7ee9",
+        "bytes": 1307
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP15.mat": {
+        "sha256": "5f419e6ec430c1714b7416de56fa816ae9f853a027d40b18c989864a2f4c9fb6",
+        "bytes": 146052
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP15_delay.mat": {
+        "sha256": "27aaa1d8fd8bbb098ff4d9da8598634673cd1bb57e56f6726d19cf8367df61b0",
+        "bytes": 893
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP15_time.mat": {
+        "sha256": "10d5ebb5f94d14f74dfaaf8be808b6acaca0150a781ab76ac891f9a34264a76d",
+        "bytes": 1790
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP10.mat": {
+        "sha256": "91f41804a2bd9bd99823dcbb52c5064d83c9d2ac60abbbb7f919f7e14a84e843",
+        "bytes": 42712
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP10_delay.mat": {
+        "sha256": "d1b170e13dd1dde57322d5f06083e2bbdb17b39d7a8c2f3a3a98d332dfb251f5",
+        "bytes": 895
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP10_time.mat": {
+        "sha256": "7ce8848f94f2d493d7e5071957fefd7933ceb163e2a905fc7e2aa677c480e160",
+        "bytes": 839
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP15.mat": {
+        "sha256": "277293985f35dc05c3a929f36f1fea52afe56c1b62bd74f3e529e3059c612948",
+        "bytes": 34630
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP15_delay.mat": {
+        "sha256": "4914aae8fb79d22eac9b2d901cebbe563cc9d2edf2c9183959e8e611e33a3842",
+        "bytes": 895
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP15_time.mat": {
+        "sha256": "323ea08d28a08d06b25e6be711b26c4a415ba7f1e500c83c3c4a76beefc72604",
+        "bytes": 729
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Farmland/Farmland_PL10.mat": {
+        "sha256": "36b986462229ba1c90474fc6effd852011dc22e951e15af09ff115da1217ebfd",
+        "bytes": 3614
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Farmland/Farmland_PL15.mat": {
+        "sha256": "a6418b0c429c525c95cff2ace624eb4defe3da83d0c1c3b9ebbcd57f48b6fda4",
+        "bytes": 5698
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Over-water/OverWater_PL10.mat": {
+        "sha256": "c03cf9ec7ad540762dbd264c590778180841ec22492b4e792a69630de214a04a",
+        "bytes": 3516
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Over-water/OverWater_PL15.mat": {
+        "sha256": "778e9f5cb700bfc5dcb1c47d1e852af897f6668e8374510d6679ced59b979b20",
+        "bytes": 5441
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Sports field/SportsField_PL10.mat": {
+        "sha256": "4d2f213e392059e574ba7a05066d986e8c528a0f347dfa5205b34a92649023d9",
+        "bytes": 1890
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Sports field/SportsField_PL15.mat": {
+        "sha256": "b4c876170dd54fe68cd8fe1714de7baa52408a8d7690fce94a1b9b724c99cc89",
+        "bytes": 1594
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Farmland/Farmland_RMSDS10.mat": {
+        "sha256": "70f7c354d31f0caf280f55ee8774babd2fb0f24114c169b558533f0c531d0119",
+        "bytes": 3655
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Farmland/Farmland_RMSDS15.mat": {
+        "sha256": "60b8112f380b79ea3fb9a14c5be32386f36a6c39845357ee69980346cc5fb9ea",
+        "bytes": 5744
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Over-water/OverWater_RMSDS10.mat": {
+        "sha256": "863b64d02e9e67dcf5d3ab2806da1d373522b15372078ee3dc373ac84951bd14",
+        "bytes": 3188
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Over-water/OverWater_RMSDS15.mat": {
+        "sha256": "aab1b93356daa902d33556b6bfaf5c105a65cdd03acb4014b468f88aea24ba2c",
+        "bytes": 5303
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Sports field/SportsField_RMSDS10.mat": {
+        "sha256": "553d5f229d00924576cf1652b62c21d69e9f2fef6042f75a331b1c7aa39998cc",
+        "bytes": 1901
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Sports field/SportsField_RMSDS15.mat": {
+        "sha256": "c32eb2c37dee253a7fca44f572b74cb5ebe201c81c26ea8d508a4edb483e0550",
+        "bytes": 1600
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Farmland/Farmland_10.xlsx": {
+        "sha256": "07eb1f0ac6ad7be8b6588855fe525c96fbe13911c3c2fb7529f0d18915a5ad0a",
+        "bytes": 302061
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Farmland/Farmland_15.xlsx": {
+        "sha256": "bd4cbfb4d90c86692125eb3534bacd36daa7a5fb53f1b1515b590284c03d08d8",
+        "bytes": 443749
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Over-water/OverWater_10.xlsx": {
+        "sha256": "32997372cb9a24c57629ef2f9937115e974795af28ed041e3652b531000ad23c",
+        "bytes": 233836
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Over-water/OverWater_15.xlsx": {
+        "sha256": "1f28cd7cf6bbabc55e3b64f1d3fc985462cdf1ec67e8867b73ca878057c68cad",
+        "bytes": 394136
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Sports field/SportsField_10.xlsx": {
+        "sha256": "df32ae84531abd909271ccb9c640546fadb66813058823a7dad3075d993e47f4",
+        "bytes": 135129
+      },
+      "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Sports field/SportsField_15.xlsx": {
+        "sha256": "3921def971d69c684160b4a117d0e4ac76626e03d3f1d0a55db2c9cc563706fd",
+        "bytes": 110564
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.14",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "openpyxl": "3.1.5",
+    "xlrd": "2.0.2",
+    "note": "archive ships .xlsx (not .xls as the brief stated); parsed with openpyxl. xlrd 2.0.2 installed into the designated env but not required for .xlsx."
+  },
+  "groups": {
+    "sports_field_h10": {
+      "scenario": "sports_field",
+      "altitude_label": "file suffix 10",
+      "altitude_note": "10 m is the only altitude literally confirmed in README; the other height is recorded by file label only and is reported generically as 'two flight altitudes'.",
+      "source_files": {
+        "cir_xlsx": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Sports field/SportsField_10.xlsx",
+        "pl_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Sports field/SportsField_PL10.mat",
+        "rmsds_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Sports field/SportsField_RMSDS10.mat",
+        "pdp_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP10.mat",
+        "pdp_delay_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP10_delay.mat",
+        "pdp_time_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP10_time.mat"
+      },
+      "n_links": 110,
+      "measurement": {
+        "carrier_GHz": 3.6,
+        "sample_rate_MHz": 61.44,
+        "tap_spacing_ns": 16.276,
+        "rx_alt_m": 2.5,
+        "tx_alt_m_per_link": {
+          "n": 110,
+          "mean": 9.96,
+          "median": 9.97,
+          "std": 0.07,
+          "p10": 9.87,
+          "p90": 10.04,
+          "min": 9.78,
+          "max": 10.08
+        },
+        "d3_slant_range_m": {
+          "n": 110,
+          "mean": 77.57,
+          "median": 75.47,
+          "std": 19.16,
+          "p10": 52.37,
+          "p90": 105.64,
+          "min": 49.15,
+          "max": 108.91
+        },
+        "gps_vs_mat_d3_max_abs_diff_m": 0.0547,
+        "pl_measured_dB": {
+          "n": 110,
+          "mean": 79.13,
+          "median": 78.79,
+          "std": 4.36,
+          "p10": 73.97,
+          "p90": 85.14,
+          "min": 68.98,
+          "max": 93.22
+        },
+        "header_columns": [
+          "lat",
+          "lon",
+          "alt(m)",
+          "time(s)",
+          "freq(GHz)",
+          "sample rate(MHz)",
+          "CIR value(dB)"
+        ],
+        "xls_row_semantics": "row1 header; row2 RX GPS; rows3+ one CIR snapshot per link, cols 7-206 = 200 CIR taps in dB"
+      },
+      "pl_offset": {
+        "fit_definition": "offset = mean(PL_measured - PL_TR38901_std); ONE additive constant, slopes/intercepts untouched",
+        "write_back_point": "channel_3gpp.py::path_loss_db() L116-124 function body literal (NOT L32-36 unreferenced constants)",
+        "los_assumption": "LOS branch used (open-field A2G scenarios; the dataset provides no LOS/NLOS labels). NLOS sensitivity reported.",
+        "fit_at_measurement_freq_GHz": 3.6,
+        "offset_additive_dB": -1.2724,
+        "frequency_fold_db": -0.2447,
+        "offset_final_for_3p5GHz_system_dB": -1.2724,
+        "residual_std_dB": 3.5686,
+        "residual_mae_dB": 2.8372,
+        "residual_mean_dB": -0.0,
+        "shadow_sigma_candidate_dB": 3.5686,
+        "nlos_sensitivity": {
+          "offset_additive_dB": -13.7821,
+          "residual_std_dB": 4.0039,
+          "residual_mae_dB": 3.1546
+        }
+      },
+      "rmsds_ns": {
+        "authoritative_source": "Appendix/RMSDS_data/<scene>/<tag>_RMSDS<h>.mat",
+        "method_author": "dataset-derived RMSDS (row2 of .mat); noise handling not documented in README/guidemanual",
+        "author_mat": {
+          "n": 110,
+          "mean": 47.69,
+          "median": 40.91,
+          "std": 29.29,
+          "p10": 17.3,
+          "p90": 80.18,
+          "min": 5.61,
+          "max": 188.02
+        },
+        "crosscheck_from_pdp": {
+          "method": "sqrt(sum((tau-tbar)^2 p)/sum(p)), p=10^(PDP_dB/10), peak-20dB gate; threshold-sensitive",
+          "pdp_gate_db_below_peak": 20.0,
+          "computed": {
+            "n": 110,
+            "mean": 82.93,
+            "median": 28.89,
+            "std": 159.55,
+            "p10": 17.85,
+            "p90": 100.18,
+            "min": 5.08,
+            "max": 705.03
+          },
+          "mae_vs_author_ns": 58.85,
+          "note": "no single gate reproduces author values across all groups (author method undocumented); use author_mat for calibration"
+        }
+      },
+      "k_factor": {
+        "scope": "measured small-scale K per CIR snapshot (link); NOT the synthetic fading_calib.json::estimated_k_dB_synthetic_series=11.2443",
+        "method_primary": "dominant-path/diffuse power ratio: K_dB=10log10(P_spec/P_diff), p_i=10^(CIR_dB_i/10), taps>=-102 dB, strongest gated tap as specular (gw=0)",
+        "why_not_power_second_moment": "the literal 2nd-moment estimator m2=Var(p)/E(p)^2 collapses on a delay-ordered PDP (taps are not i.i.d. Rice envelope samples), so the specular/diffuse moment ratio is used",
+        "noise_gate_db_absolute": -102.0,
+        "circ_noise_floor_db_approx": -108.0,
+        "k_gw0_dB": {
+          "n": 110,
+          "mean": -1.387,
+          "median": -1.603,
+          "std": 1.766,
+          "p10": -3.326,
+          "p90": 0.405,
+          "min": -4.556,
+          "max": 3.877
+        },
+        "k_gw1_dB": {
+          "n": 110,
+          "mean": 2.829,
+          "median": 2.446,
+          "std": 2.362,
+          "p10": 0.31,
+          "p90": 6.016,
+          "min": -1.576,
+          "max": 10.138
+        },
+        "k_gw1_definition": "specular = strongest tap +/- 1 (16.27 ns LOS main lobe folded in)",
+        "peak_tap_median": 50,
+        "n_kept_taps_median": 16
+      }
+    },
+    "sports_field_h15": {
+      "scenario": "sports_field",
+      "altitude_label": "file suffix 15",
+      "altitude_note": "10 m is the only altitude literally confirmed in README; the other height is recorded by file label only and is reported generically as 'two flight altitudes'.",
+      "source_files": {
+        "cir_xlsx": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Sports field/SportsField_15.xlsx",
+        "pl_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Sports field/SportsField_PL15.mat",
+        "rmsds_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Sports field/SportsField_RMSDS15.mat",
+        "pdp_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP15.mat",
+        "pdp_delay_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP15_delay.mat",
+        "pdp_time_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Sports field/SportsField_PDP15_time.mat"
+      },
+      "n_links": 90,
+      "measurement": {
+        "carrier_GHz": 3.6,
+        "sample_rate_MHz": 61.44,
+        "tap_spacing_ns": 16.276,
+        "rx_alt_m": 2.5,
+        "tx_alt_m_per_link": {
+          "n": 90,
+          "mean": 14.95,
+          "median": 14.96,
+          "std": 0.07,
+          "p10": 14.85,
+          "p90": 15.04,
+          "min": 14.77,
+          "max": 15.11
+        },
+        "d3_slant_range_m": {
+          "n": 90,
+          "mean": 83.59,
+          "median": 84.22,
+          "std": 18.88,
+          "p10": 57.5,
+          "p90": 108.82,
+          "min": 57.35,
+          "max": 109.35
+        },
+        "gps_vs_mat_d3_max_abs_diff_m": 0.0544,
+        "pl_measured_dB": {
+          "n": 90,
+          "mean": 79.6,
+          "median": 79.16,
+          "std": 3.71,
+          "p10": 74.84,
+          "p90": 84.96,
+          "min": 72.6,
+          "max": 89.15
+        },
+        "header_columns": [
+          "lat",
+          "lon",
+          "alt(m)",
+          "time(s)",
+          "freq(GHz)",
+          "sample rate(MHz)",
+          "CIR value(dB)"
+        ],
+        "xls_row_semantics": "row1 header; row2 RX GPS; rows3+ one CIR snapshot per link, cols 7-206 = 200 CIR taps in dB"
+      },
+      "pl_offset": {
+        "fit_definition": "offset = mean(PL_measured - PL_TR38901_std); ONE additive constant, slopes/intercepts untouched",
+        "write_back_point": "channel_3gpp.py::path_loss_db() L116-124 function body literal (NOT L32-36 unreferenced constants)",
+        "los_assumption": "LOS branch used (open-field A2G scenarios; the dataset provides no LOS/NLOS labels). NLOS sensitivity reported.",
+        "fit_at_measurement_freq_GHz": 3.6,
+        "offset_additive_dB": -1.5609,
+        "frequency_fold_db": -0.2447,
+        "offset_final_for_3p5GHz_system_dB": -1.5609,
+        "residual_std_dB": 2.9237,
+        "residual_mae_dB": 2.4607,
+        "residual_mean_dB": 0.0,
+        "shadow_sigma_candidate_dB": 2.9237,
+        "nlos_sensitivity": {
+          "offset_additive_dB": -11.662,
+          "residual_std_dB": 3.3913,
+          "residual_mae_dB": 2.7786
+        }
+      },
+      "rmsds_ns": {
+        "authoritative_source": "Appendix/RMSDS_data/<scene>/<tag>_RMSDS<h>.mat",
+        "method_author": "dataset-derived RMSDS (row2 of .mat); noise handling not documented in README/guidemanual",
+        "author_mat": {
+          "n": 90,
+          "mean": 28.47,
+          "median": 26.8,
+          "std": 10.74,
+          "p10": 17.06,
+          "p90": 39.05,
+          "min": 11.94,
+          "max": 78.97
+        },
+        "crosscheck_from_pdp": {
+          "method": "sqrt(sum((tau-tbar)^2 p)/sum(p)), p=10^(PDP_dB/10), peak-20dB gate; threshold-sensitive",
+          "pdp_gate_db_below_peak": 20.0,
+          "computed": {
+            "n": 90,
+            "mean": 74.61,
+            "median": 29.56,
+            "std": 140.72,
+            "p10": 19.56,
+            "p90": 111.12,
+            "min": 13.01,
+            "max": 716.46
+          },
+          "mae_vs_author_ns": 50.86,
+          "note": "no single gate reproduces author values across all groups (author method undocumented); use author_mat for calibration"
+        }
+      },
+      "k_factor": {
+        "scope": "measured small-scale K per CIR snapshot (link); NOT the synthetic fading_calib.json::estimated_k_dB_synthetic_series=11.2443",
+        "method_primary": "dominant-path/diffuse power ratio: K_dB=10log10(P_spec/P_diff), p_i=10^(CIR_dB_i/10), taps>=-102 dB, strongest gated tap as specular (gw=0)",
+        "why_not_power_second_moment": "the literal 2nd-moment estimator m2=Var(p)/E(p)^2 collapses on a delay-ordered PDP (taps are not i.i.d. Rice envelope samples), so the specular/diffuse moment ratio is used",
+        "noise_gate_db_absolute": -102.0,
+        "circ_noise_floor_db_approx": -108.0,
+        "k_gw0_dB": {
+          "n": 90,
+          "mean": -1.566,
+          "median": -1.467,
+          "std": 1.42,
+          "p10": -3.522,
+          "p90": 0.182,
+          "min": -4.333,
+          "max": 1.662
+        },
+        "k_gw1_dB": {
+          "n": 90,
+          "mean": 2.486,
+          "median": 2.147,
+          "std": 1.889,
+          "p10": -0.017,
+          "p90": 4.858,
+          "min": -1.094,
+          "max": 7.849
+        },
+        "k_gw1_definition": "specular = strongest tap +/- 1 (16.27 ns LOS main lobe folded in)",
+        "peak_tap_median": 50,
+        "n_kept_taps_median": 14
+      }
+    },
+    "farmland_h10": {
+      "scenario": "farmland",
+      "altitude_label": "file suffix 10",
+      "altitude_note": "10 m is the only altitude literally confirmed in README; the other height is recorded by file label only and is reported generically as 'two flight altitudes'.",
+      "source_files": {
+        "cir_xlsx": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Farmland/Farmland_10.xlsx",
+        "pl_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Farmland/Farmland_PL10.mat",
+        "rmsds_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Farmland/Farmland_RMSDS10.mat",
+        "pdp_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP10.mat",
+        "pdp_delay_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP10_delay.mat",
+        "pdp_time_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP10_time.mat"
+      },
+      "n_links": 230,
+      "measurement": {
+        "carrier_GHz": 3.6,
+        "sample_rate_MHz": 61.44,
+        "tap_spacing_ns": 16.276,
+        "rx_alt_m": 2.5,
+        "tx_alt_m_per_link": {
+          "n": 230,
+          "mean": 10.06,
+          "median": 10.05,
+          "std": 0.1,
+          "p10": 9.93,
+          "p90": 10.17,
+          "min": 9.82,
+          "max": 10.34
+        },
+        "d3_slant_range_m": {
+          "n": 230,
+          "mean": 37.01,
+          "median": 36.2,
+          "std": 3.66,
+          "p10": 32.87,
+          "p90": 42.44,
+          "min": 32.6,
+          "max": 46.01
+        },
+        "gps_vs_mat_d3_max_abs_diff_m": 0.0225,
+        "pl_measured_dB": {
+          "n": 230,
+          "mean": 71.76,
+          "median": 71.31,
+          "std": 2.36,
+          "p10": 69.24,
+          "p90": 74.66,
+          "min": 66.84,
+          "max": 79.56
+        },
+        "header_columns": [
+          "lat",
+          "lon",
+          "alt(m)",
+          "time(s)",
+          "freq(GHz)",
+          "sample rate(MHz)",
+          "CIR value(dB)"
+        ],
+        "xls_row_semantics": "row1 header; row2 RX GPS; rows3+ one CIR snapshot per link, cols 7-206 = 200 CIR taps in dB"
+      },
+      "pl_offset": {
+        "fit_definition": "offset = mean(PL_measured - PL_TR38901_std); ONE additive constant, slopes/intercepts untouched",
+        "write_back_point": "channel_3gpp.py::path_loss_db() L116-124 function body literal (NOT L32-36 unreferenced constants)",
+        "los_assumption": "LOS branch used (open-field A2G scenarios; the dataset provides no LOS/NLOS labels). NLOS sensitivity reported.",
+        "fit_at_measurement_freq_GHz": 3.6,
+        "offset_additive_dB": -1.8214,
+        "frequency_fold_db": -0.2447,
+        "offset_final_for_3p5GHz_system_dB": -1.8214,
+        "residual_std_dB": 1.971,
+        "residual_mae_dB": 1.4913,
+        "residual_mean_dB": 0.0,
+        "shadow_sigma_candidate_dB": 1.971,
+        "nlos_sensitivity": {
+          "offset_additive_dB": -8.9789,
+          "residual_std_dB": 1.9497,
+          "residual_mae_dB": 1.4917
+        }
+      },
+      "rmsds_ns": {
+        "authoritative_source": "Appendix/RMSDS_data/<scene>/<tag>_RMSDS<h>.mat",
+        "method_author": "dataset-derived RMSDS (row2 of .mat); noise handling not documented in README/guidemanual",
+        "author_mat": {
+          "n": 230,
+          "mean": 59.48,
+          "median": 56.11,
+          "std": 42.06,
+          "p10": 43.04,
+          "p90": 71.0,
+          "min": 31.19,
+          "max": 673.17
+        },
+        "crosscheck_from_pdp": {
+          "method": "sqrt(sum((tau-tbar)^2 p)/sum(p)), p=10^(PDP_dB/10), peak-20dB gate; threshold-sensitive",
+          "pdp_gate_db_below_peak": 20.0,
+          "computed": {
+            "n": 230,
+            "mean": 50.18,
+            "median": 46.77,
+            "std": 43.15,
+            "p10": 32.84,
+            "p90": 63.07,
+            "min": 17.86,
+            "max": 676.75
+          },
+          "mae_vs_author_ns": 10.42,
+          "note": "no single gate reproduces author values across all groups (author method undocumented); use author_mat for calibration"
+        }
+      },
+      "k_factor": {
+        "scope": "measured small-scale K per CIR snapshot (link); NOT the synthetic fading_calib.json::estimated_k_dB_synthetic_series=11.2443",
+        "method_primary": "dominant-path/diffuse power ratio: K_dB=10log10(P_spec/P_diff), p_i=10^(CIR_dB_i/10), taps>=-102 dB, strongest gated tap as specular (gw=0)",
+        "why_not_power_second_moment": "the literal 2nd-moment estimator m2=Var(p)/E(p)^2 collapses on a delay-ordered PDP (taps are not i.i.d. Rice envelope samples), so the specular/diffuse moment ratio is used",
+        "noise_gate_db_absolute": -102.0,
+        "circ_noise_floor_db_approx": -108.0,
+        "k_gw0_dB": {
+          "n": 230,
+          "mean": -1.774,
+          "median": -1.919,
+          "std": 1.749,
+          "p10": -3.972,
+          "p90": 0.725,
+          "min": -6.522,
+          "max": 2.029
+        },
+        "k_gw1_dB": {
+          "n": 230,
+          "mean": 0.832,
+          "median": 0.555,
+          "std": 2.247,
+          "p10": -1.715,
+          "p90": 4.137,
+          "min": -4.193,
+          "max": 5.64
+        },
+        "k_gw1_definition": "specular = strongest tap +/- 1 (16.27 ns LOS main lobe folded in)",
+        "peak_tap_median": 50,
+        "n_kept_taps_median": 40
+      }
+    },
+    "farmland_h15": {
+      "scenario": "farmland",
+      "altitude_label": "file suffix 15",
+      "altitude_note": "10 m is the only altitude literally confirmed in README; the other height is recorded by file label only and is reported generically as 'two flight altitudes'.",
+      "source_files": {
+        "cir_xlsx": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Farmland/Farmland_15.xlsx",
+        "pl_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Farmland/Farmland_PL15.mat",
+        "rmsds_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Farmland/Farmland_RMSDS15.mat",
+        "pdp_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP15.mat",
+        "pdp_delay_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP15_delay.mat",
+        "pdp_time_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Farmland/Farmland_PDP15_time.mat"
+      },
+      "n_links": 370,
+      "measurement": {
+        "carrier_GHz": 3.6,
+        "sample_rate_MHz": 61.44,
+        "tap_spacing_ns": 16.276,
+        "rx_alt_m": 2.5,
+        "tx_alt_m_per_link": {
+          "n": 370,
+          "mean": 14.96,
+          "median": 15.0,
+          "std": 0.16,
+          "p10": 14.7,
+          "p90": 15.16,
+          "min": 14.58,
+          "max": 15.19
+        },
+        "d3_slant_range_m": {
+          "n": 370,
+          "mean": 44.61,
+          "median": 44.04,
+          "std": 3.58,
+          "p10": 40.27,
+          "p90": 49.94,
+          "min": 39.99,
+          "max": 53.11
+        },
+        "gps_vs_mat_d3_max_abs_diff_m": 2.8655,
+        "pl_measured_dB": {
+          "n": 370,
+          "mean": 73.38,
+          "median": 73.09,
+          "std": 2.15,
+          "p10": 70.8,
+          "p90": 76.69,
+          "min": 68.51,
+          "max": 80.96
+        },
+        "header_columns": [
+          "lat",
+          "lon",
+          "alt(m)",
+          "time(s)",
+          "freq(GHz)",
+          "sample rate(MHz)",
+          "CIR value(dB)"
+        ],
+        "xls_row_semantics": "row1 header; row2 RX GPS; rows3+ one CIR snapshot per link, cols 7-206 = 200 CIR taps in dB"
+      },
+      "pl_offset": {
+        "fit_definition": "offset = mean(PL_measured - PL_TR38901_std); ONE additive constant, slopes/intercepts untouched",
+        "write_back_point": "channel_3gpp.py::path_loss_db() L116-124 function body literal (NOT L32-36 unreferenced constants)",
+        "los_assumption": "LOS branch used (open-field A2G scenarios; the dataset provides no LOS/NLOS labels). NLOS sensitivity reported.",
+        "fit_at_measurement_freq_GHz": 3.6,
+        "offset_additive_dB": -2.0073,
+        "frequency_fold_db": -0.2447,
+        "offset_final_for_3p5GHz_system_dB": -2.0073,
+        "residual_std_dB": 2.013,
+        "residual_mae_dB": 1.6096,
+        "residual_mean_dB": 0.0,
+        "shadow_sigma_candidate_dB": 2.013,
+        "nlos_sensitivity": {
+          "offset_additive_dB": -7.6197,
+          "residual_std_dB": 2.1016,
+          "residual_mae_dB": 1.6681
+        }
+      },
+      "rmsds_ns": {
+        "authoritative_source": "Appendix/RMSDS_data/<scene>/<tag>_RMSDS<h>.mat",
+        "method_author": "dataset-derived RMSDS (row2 of .mat); noise handling not documented in README/guidemanual",
+        "author_mat": {
+          "n": 370,
+          "mean": 64.95,
+          "median": 62.97,
+          "std": 23.77,
+          "p10": 47.47,
+          "p90": 79.29,
+          "min": 23.51,
+          "max": 350.08
+        },
+        "crosscheck_from_pdp": {
+          "method": "sqrt(sum((tau-tbar)^2 p)/sum(p)), p=10^(PDP_dB/10), peak-20dB gate; threshold-sensitive",
+          "pdp_gate_db_below_peak": 20.0,
+          "computed": {
+            "n": 370,
+            "mean": 59.35,
+            "median": 57.02,
+            "std": 42.24,
+            "p10": 35.97,
+            "p90": 71.54,
+            "min": 18.21,
+            "max": 625.98
+          },
+          "mae_vs_author_ns": 11.53,
+          "note": "no single gate reproduces author values across all groups (author method undocumented); use author_mat for calibration"
+        }
+      },
+      "k_factor": {
+        "scope": "measured small-scale K per CIR snapshot (link); NOT the synthetic fading_calib.json::estimated_k_dB_synthetic_series=11.2443",
+        "method_primary": "dominant-path/diffuse power ratio: K_dB=10log10(P_spec/P_diff), p_i=10^(CIR_dB_i/10), taps>=-102 dB, strongest gated tap as specular (gw=0)",
+        "why_not_power_second_moment": "the literal 2nd-moment estimator m2=Var(p)/E(p)^2 collapses on a delay-ordered PDP (taps are not i.i.d. Rice envelope samples), so the specular/diffuse moment ratio is used",
+        "noise_gate_db_absolute": -102.0,
+        "circ_noise_floor_db_approx": -108.0,
+        "k_gw0_dB": {
+          "n": 370,
+          "mean": -2.745,
+          "median": -2.698,
+          "std": 1.776,
+          "p10": -5.163,
+          "p90": -0.459,
+          "min": -7.265,
+          "max": 2.128
+        },
+        "k_gw1_dB": {
+          "n": 370,
+          "mean": -0.251,
+          "median": -0.379,
+          "std": 2.212,
+          "p10": -3.191,
+          "p90": 2.904,
+          "min": -4.5,
+          "max": 5.836
+        },
+        "k_gw1_definition": "specular = strongest tap +/- 1 (16.27 ns LOS main lobe folded in)",
+        "peak_tap_median": 50,
+        "n_kept_taps_median": 34
+      }
+    },
+    "over_water_h10": {
+      "scenario": "over_water",
+      "altitude_label": "file suffix 10",
+      "altitude_note": "10 m is the only altitude literally confirmed in README; the other height is recorded by file label only and is reported generically as 'two flight altitudes'.",
+      "source_files": {
+        "cir_xlsx": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Over-water/OverWater_10.xlsx",
+        "pl_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Over-water/OverWater_PL10.mat",
+        "rmsds_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Over-water/OverWater_RMSDS10.mat",
+        "pdp_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP10.mat",
+        "pdp_delay_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP10_delay.mat",
+        "pdp_time_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP10_time.mat"
+      },
+      "n_links": 220,
+      "measurement": {
+        "carrier_GHz": 3.6,
+        "sample_rate_MHz": 61.44,
+        "tap_spacing_ns": 16.276,
+        "rx_alt_m": 2.5,
+        "tx_alt_m_per_link": {
+          "n": 220,
+          "mean": 10.18,
+          "median": 10.2,
+          "std": 0.06,
+          "p10": 10.1,
+          "p90": 10.24,
+          "min": 9.91,
+          "max": 10.29
+        },
+        "d3_slant_range_m": {
+          "n": 220,
+          "mean": 81.8,
+          "median": 78.95,
+          "std": 23.08,
+          "p10": 53.11,
+          "p90": 115.92,
+          "min": 51.71,
+          "max": 126.3
+        },
+        "gps_vs_mat_d3_max_abs_diff_m": 0.0632,
+        "pl_measured_dB": {
+          "n": 220,
+          "mean": 81.2,
+          "median": 81.74,
+          "std": 2.91,
+          "p10": 76.89,
+          "p90": 84.68,
+          "min": 74.14,
+          "max": 87.89
+        },
+        "header_columns": [
+          "lat",
+          "lon",
+          "alt(m)",
+          "time(s)",
+          "freq(GHz)",
+          "sample rate(MHz)",
+          "CIR value(dB)"
+        ],
+        "xls_row_semantics": "row1 header; row2 RX GPS; rows3+ one CIR snapshot per link, cols 7-206 = 200 CIR taps in dB"
+      },
+      "pl_offset": {
+        "fit_definition": "offset = mean(PL_measured - PL_TR38901_std); ONE additive constant, slopes/intercepts untouched",
+        "write_back_point": "channel_3gpp.py::path_loss_db() L116-124 function body literal (NOT L32-36 unreferenced constants)",
+        "los_assumption": "LOS branch used (open-field A2G scenarios; the dataset provides no LOS/NLOS labels). NLOS sensitivity reported.",
+        "fit_at_measurement_freq_GHz": 3.6,
+        "offset_additive_dB": 0.3825,
+        "frequency_fold_db": -0.2447,
+        "offset_final_for_3p5GHz_system_dB": 0.3825,
+        "residual_std_dB": 1.7091,
+        "residual_mae_dB": 1.3539,
+        "residual_mean_dB": 0.0,
+        "shadow_sigma_candidate_dB": 1.7091,
+        "nlos_sensitivity": {
+          "offset_additive_dB": -12.3201,
+          "residual_std_dB": 2.9727,
+          "residual_mae_dB": 2.5071
+        }
+      },
+      "rmsds_ns": {
+        "authoritative_source": "Appendix/RMSDS_data/<scene>/<tag>_RMSDS<h>.mat",
+        "method_author": "dataset-derived RMSDS (row2 of .mat); noise handling not documented in README/guidemanual",
+        "author_mat": {
+          "n": 220,
+          "mean": 12.4,
+          "median": 14.95,
+          "std": 7.94,
+          "p10": 0.0,
+          "p90": 20.89,
+          "min": 0.0,
+          "max": 27.54
+        },
+        "crosscheck_from_pdp": {
+          "method": "sqrt(sum((tau-tbar)^2 p)/sum(p)), p=10^(PDP_dB/10), peak-20dB gate; threshold-sensitive",
+          "pdp_gate_db_below_peak": 20.0,
+          "computed": {
+            "n": 220,
+            "mean": 406.72,
+            "median": 714.76,
+            "std": 353.4,
+            "p10": 16.82,
+            "p90": 745.31,
+            "min": 12.36,
+            "max": 771.32
+          },
+          "mae_vs_author_ns": 394.95,
+          "note": "no single gate reproduces author values across all groups (author method undocumented); use author_mat for calibration"
+        }
+      },
+      "k_factor": {
+        "scope": "measured small-scale K per CIR snapshot (link); NOT the synthetic fading_calib.json::estimated_k_dB_synthetic_series=11.2443",
+        "method_primary": "dominant-path/diffuse power ratio: K_dB=10log10(P_spec/P_diff), p_i=10^(CIR_dB_i/10), taps>=-102 dB, strongest gated tap as specular (gw=0)",
+        "why_not_power_second_moment": "the literal 2nd-moment estimator m2=Var(p)/E(p)^2 collapses on a delay-ordered PDP (taps are not i.i.d. Rice envelope samples), so the specular/diffuse moment ratio is used",
+        "noise_gate_db_absolute": -102.0,
+        "circ_noise_floor_db_approx": -108.0,
+        "k_gw0_dB": {
+          "n": 220,
+          "mean": -3.752,
+          "median": -2.465,
+          "std": 5.422,
+          "p10": -10.703,
+          "p90": 2.986,
+          "min": -13.912,
+          "max": 4.247
+        },
+        "k_gw1_dB": {
+          "n": 220,
+          "mean": -0.942,
+          "median": 0.845,
+          "std": 6.495,
+          "p10": -9.152,
+          "p90": 7.518,
+          "min": -10.896,
+          "max": 10.149
+        },
+        "k_gw1_definition": "specular = strongest tap +/- 1 (16.27 ns LOS main lobe folded in)",
+        "peak_tap_median": 50,
+        "n_kept_taps_median": 20
+      }
+    },
+    "over_water_h15": {
+      "scenario": "over_water",
+      "altitude_label": "file suffix 15",
+      "altitude_note": "10 m is the only altitude literally confirmed in README; the other height is recorded by file label only and is reported generically as 'two flight altitudes'.",
+      "source_files": {
+        "cir_xlsx": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/DATASET/Over-water/OverWater_15.xlsx",
+        "pl_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PL_data/Over-water/OverWater_PL15.mat",
+        "rmsds_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/RMSDS_data/Over-water/OverWater_RMSDS15.mat",
+        "pdp_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP15.mat",
+        "pdp_delay_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP15_delay.mat",
+        "pdp_time_mat": "extracted/Measured A2G Channel Dataset (CIR) in Multiple Sce/Appendix/PDP_data/Over-water/OverWater_PDP15_time.mat"
+      },
+      "n_links": 350,
+      "measurement": {
+        "carrier_GHz": 3.6,
+        "sample_rate_MHz": 61.44,
+        "tap_spacing_ns": 16.276,
+        "rx_alt_m": 2.5,
+        "tx_alt_m_per_link": {
+          "n": 350,
+          "mean": 14.99,
+          "median": 14.99,
+          "std": 0.07,
+          "p10": 14.91,
+          "p90": 15.08,
+          "min": 14.78,
+          "max": 15.14
+        },
+        "d3_slant_range_m": {
+          "n": 350,
+          "mean": 81.82,
+          "median": 78.15,
+          "std": 23.06,
+          "p10": 53.95,
+          "p90": 116.55,
+          "min": 52.99,
+          "max": 127.21
+        },
+        "gps_vs_mat_d3_max_abs_diff_m": 0.0633,
+        "pl_measured_dB": {
+          "n": 350,
+          "mean": 78.82,
+          "median": 78.74,
+          "std": 3.13,
+          "p10": 74.84,
+          "p90": 82.94,
+          "min": 70.86,
+          "max": 88.7
+        },
+        "header_columns": [
+          "lat",
+          "lon",
+          "alt(m)",
+          "time(s)",
+          "freq(GHz)",
+          "sample rate(MHz)",
+          "CIR value(dB)"
+        ],
+        "xls_row_semantics": "row1 header; row2 RX GPS; rows3+ one CIR snapshot per link, cols 7-206 = 200 CIR taps in dB"
+      },
+      "pl_offset": {
+        "fit_definition": "offset = mean(PL_measured - PL_TR38901_std); ONE additive constant, slopes/intercepts untouched",
+        "write_back_point": "channel_3gpp.py::path_loss_db() L116-124 function body literal (NOT L32-36 unreferenced constants)",
+        "los_assumption": "LOS branch used (open-field A2G scenarios; the dataset provides no LOS/NLOS labels). NLOS sensitivity reported.",
+        "fit_at_measurement_freq_GHz": 3.6,
+        "offset_additive_dB": -2.012,
+        "frequency_fold_db": -0.2447,
+        "offset_final_for_3p5GHz_system_dB": -2.012,
+        "residual_std_dB": 1.9923,
+        "residual_mae_dB": 1.6073,
+        "residual_mean_dB": -0.0,
+        "shadow_sigma_candidate_dB": 1.9923,
+        "nlos_sensitivity": {
+          "offset_additive_dB": -11.8349,
+          "residual_std_dB": 3.0631,
+          "residual_mae_dB": 2.5998
+        }
+      },
+      "rmsds_ns": {
+        "authoritative_source": "Appendix/RMSDS_data/<scene>/<tag>_RMSDS<h>.mat",
+        "method_author": "dataset-derived RMSDS (row2 of .mat); noise handling not documented in README/guidemanual",
+        "author_mat": {
+          "n": 350,
+          "mean": 19.86,
+          "median": 19.8,
+          "std": 9.59,
+          "p10": 6.93,
+          "p90": 32.18,
+          "min": 0.0,
+          "max": 45.45
+        },
+        "crosscheck_from_pdp": {
+          "method": "sqrt(sum((tau-tbar)^2 p)/sum(p)), p=10^(PDP_dB/10), peak-20dB gate; threshold-sensitive",
+          "pdp_gate_db_below_peak": 20.0,
+          "computed": {
+            "n": 350,
+            "mean": 58.89,
+            "median": 19.69,
+            "std": 160.16,
+            "p10": 16.38,
+            "p90": 23.54,
+            "min": 14.01,
+            "max": 771.79
+          },
+          "mae_vs_author_ns": 46.54,
+          "note": "no single gate reproduces author values across all groups (author method undocumented); use author_mat for calibration"
+        }
+      },
+      "k_factor": {
+        "scope": "measured small-scale K per CIR snapshot (link); NOT the synthetic fading_calib.json::estimated_k_dB_synthetic_series=11.2443",
+        "method_primary": "dominant-path/diffuse power ratio: K_dB=10log10(P_spec/P_diff), p_i=10^(CIR_dB_i/10), taps>=-102 dB, strongest gated tap as specular (gw=0)",
+        "why_not_power_second_moment": "the literal 2nd-moment estimator m2=Var(p)/E(p)^2 collapses on a delay-ordered PDP (taps are not i.i.d. Rice envelope samples), so the specular/diffuse moment ratio is used",
+        "noise_gate_db_absolute": -102.0,
+        "circ_noise_floor_db_approx": -108.0,
+        "k_gw0_dB": {
+          "n": 350,
+          "mean": 0.276,
+          "median": 0.437,
+          "std": 1.893,
+          "p10": -2.368,
+          "p90": 2.614,
+          "min": -3.733,
+          "max": 4.276
+        },
+        "k_gw1_dB": {
+          "n": 350,
+          "mean": 4.405,
+          "median": 4.058,
+          "std": 2.729,
+          "p10": 1.126,
+          "p90": 8.398,
+          "min": -0.276,
+          "max": 10.237
+        },
+        "k_gw1_definition": "specular = strongest tap +/- 1 (16.27 ns LOS main lobe folded in)",
+        "peak_tap_median": 50,
+        "n_kept_taps_median": 13
+      }
+    }
+  },
+  "application_status": {
+    "pl_offset_db": -1.7,
+    "pl_offset_applied": true,
+    "pl_offset_scope": "ULA-Los branch only (channel_3gpp.py: pl = np.where(los_mask, pl_los + PL_CALIB_OFFSET_DB, pl_nlos)); NLOS branch unchanged.",
+    "rmsds_applied": true,
+    "rmsds_measured_median_ns": 33.9,
+    "rmsds_pdp_rms_ratio_mc_mean": 0.327102,
+    "rmsds_applied_ds_ns": 104.0,
+    "rmsds_scope": "ULA-LOS delay spread set to 104 ns so that the generated PDP power-weighted RMS matches the measured 33.9 ns median via the Monte-Carlo ratio 0.327102 (104 ~= 33.9 / 0.327102).",
+    "k_factor_db": 7.0,
+    "k_applied": false,
+    "k_scope": "Diagnostic only: the Mendeley fitted per-snapshot K is NOT written back into the model. K stays at the model setting 7.0 dB (a deliberate AERPAW-driven downward adjustment, TR 38.901 Table 7.8.3-1 parameterisation). fading_calib.json::estimated_k_dB_synthetic_series=11.244 is a moment estimate over a 300-snapshot synthetic Rice ensemble, not a calibrated model value.",
+    "note": "These fields record the actual application state of the Phase B calibration actions; no pre-existing numeric field was modified."
+  }
+}

@@ -1,30 +1,20 @@
-# ---------------------------------------------------------------------------
-# CITATION.cff - reproduction package metadata.
-# Title, abstract, keywords, authors and affiliations match the manuscript.
-# ORCID values are supplied for all six authors. version / date-released / DOI
-# remain AUTHOR TODOs to be filled at deposit time; no DOI or version is invented.
-# Code licence: MIT. Machine-readable supplement (Data S1): CC0-1.0.
-# ---------------------------------------------------------------------------
+# CITATION.cff for the manuscript submitted to Ad Hoc Networks (Elsevier).
+# Title, author order, affiliations, ORCID, funding and licence match the finalized
+# manuscript (paper/manuscript_adhoc.tex). No DOI or publication year is invented
+# because the paper is not yet accepted; fill those in after acceptance.
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata from this file."
+message: "If you use this manuscript or its reproduction package, please cite it using the metadata from this file."
 
-title: "Real-time joint communication–compute scheduling for split foundation-model inference in UAV edge networks"
-abstract: "Simulation code, datasets and provenance for a real-time joint communication–compute scheduler serving split foundation-model (FM) inference from UAV-borne edge platforms. The scheduler is an accelerated SCA–BCD solver with DPP-compliant pre-built linearization, closed-form bandwidth and inference-control updates, and CLARABEL cone programs for power and UAV position, evaluated under the 3GPP TR 38.901 aerial channel model with measured ground-vehicle UWB motion statistics. This archive contains the authoritative scripts, the aggregated CSV/JSON results behind every figure and table, and a numerical-value-to-script provenance map."
-keywords:
-  - "Air-to-ground channel"
-  - "block-coordinate descent"
-  - "communication-compute co-optimization"
-  - "real-time scheduling"
-  - "split foundation-model inference"
-  - "successive convex approximation"
-  - "uncrewed aerial vehicle"
+title: "Real-Time Joint Communication--Compute Scheduling for Split Foundation-Model Inference in UAV-Vehicular Aerial Networks"
 
-# --- authors: six-author list, in submission order -------------------------
+type: article
+
 authors:
-  - family-names: "Chen"
-    given-names: "Chuxiang"
-    orcid: "0009-0007-5604-9275"
+  - family-names: "Wang"
+    given-names: "Qinmin"
+    orcid: "0009-0006-0447-0482"
     affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
+    email: "wangqinmin@gdust.edu.cn"
   - family-names: "Wang"
     given-names: "Zixin"
     orcid: "0009-0006-7807-3666"
@@ -37,40 +27,31 @@ authors:
     given-names: "Fenggui"
     orcid: "0009-0000-8357-4090"
     affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
-  - family-names: "Wang"
-    given-names: "Qinmin"
-    orcid: "0009-0006-0447-0482"
+  - family-names: "Chen"
+    given-names: "Chuxiang"
+    orcid: "0009-0007-5604-9275"
     affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
-  - family-names: "Sun"
-    given-names: "Yuming"
-    orcid: "0009-0003-7222-2390"
-    affiliation: "School of Computer Science and Artificial Intelligence, Guangdong University of Science and Technology, Dongguan, China"
+    email: "chenchuxiang@gdust.edu.cn"
+# Chen Chuxiang is the corresponding author (chenchuxiang@gdust.edu.cn).
 
-# --- deposit metadata: fill TODOs at deposit time, do not invent ------------
-version: "AUTHOR_TODO_VERSION"            # e.g. the archived release tag
-date-released: "AUTHOR_TODO_YYYY-MM-DD"
-license: "MIT"                            # code licence; supplement data is CC0-1.0
-doi: "AUTHOR_TODO_ZENODO_DOI"            # deposit first, then insert; do NOT invent
-url: "https://github.com/wqinmin975/RealTimeJointCommunication"
-repository-code: "https://github.com/wqinmin975/RealTimeJointCommunication"
+abstract: "Uncrewed aerial vehicles (UAVs), acting as aerial vehicular mobile nodes, host airborne edge intelligence. As these platforms move in three dimensions, wireless resources and split foundation-model (FM) inference must be jointly re-optimized at every decision step. An unaccelerated successive convex approximation (SCA) solver consumes 248.91 ms per decision step on average, violating the strict 50 ms onboard budget. This paper proposes a low-latency scheduler built on an accelerated SCA--block-coordinate descent (SCA--BCD) solver with DPP-compliant pre-built linearization, closed-form bandwidth and control updates, pre-built cone programs, and cross-step warm starts. Driven by a trace-shaped demand proxy from the Azure LLM inference trace, the scheduler reduces the mean per-step latency to 20.41 ms (p95: 39.62 ms) in the reported run with all 40 steps inside the budget. The 3GPP TR 38.901 aerial channel is calibrated against measured CIR and validated against 136,987 AERPAW path-loss samples."
 
-# --- link to the published article (DOI available after acceptance) ---------
-preferred-citation:
-  type: article
-  title: "Real-time joint communication–compute scheduling for split foundation-model inference in UAV edge networks"
-  authors:
-    - family-names: "Chen"
-      given-names: "Chuxiang"
-    - family-names: "Wang"
-      given-names: "Zixin"
-    - family-names: "Han"
-      given-names: "Liang"
-    - family-names: "Pei"
-      given-names: "Fenggui"
-    - family-names: "Wang"
-      given-names: "Qinmin"
-    - family-names: "Sun"
-      given-names: "Yuming"
-  journal: "PeerJ Computer Science"
-  year: "AUTHOR_TODO_YEAR"
-  doi: "AUTHOR_TODO_ARTICLE_DOI"
+keywords:
+  - "air-to-ground channel"
+  - "block-coordinate descent"
+  - "communication-compute co-optimization"
+  - "real-time scheduling"
+  - "split foundation-model inference"
+  - "successive convex approximation"
+  - "uncrewed aerial vehicle"
+
+license: MIT
+
+funding:
+  - name: "Research Fund Project of Guangdong University of Science and Technology"
+    award: "GKY-2025BSQDK-32"
+  - name: "Research Fund Project of Guangdong University of Science and Technology"
+    award: "GKY-2025BSQDK-46"
+
+# AI-assisted English editing: WorkBuddy v5.11.3 (reviewed and verified by the authors).
+# DOI intentionally omitted: the manuscript has not been published.
